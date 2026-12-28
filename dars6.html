@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>6-dars</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#eef3f1}
+header{background:#0b6b4f;color:#fff;padding:18px;text-align:center}
+header h2{margin:0}header p{margin:4px}
+button{padding:11px 14px;margin:4px;border:0;border-radius:10px;background:#0b6b4f;color:#fff;font-size:15px}
+.white{background:#fff;color:#111;box-shadow:0 1px 4px #bbb}.red{background:#c0392b}.gray{background:#666}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.ar{font-size:25px;direction:rtl;text-align:right;line-height:1.9}
+.uz{color:#444;margin:6px 0}audio{width:100%;margin-top:6px}
+#tabs{text-align:center;background:#fff;padding:6px;position:sticky;top:0}
+#top{text-align:center;padding:8px}
+input{width:92%;padding:13px;font-size:20px;border:1px solid #aaa;border-radius:10px;direction:rtl;text-align:right}
+</style></head><body>
+<header><h2>📚 6-dars · الْمُذَكَّرُ وَالْمُؤَنَّثُ</h2><p>Muzakkar va muannas · Arab tili darsligi</p></header>
+<div id="top"><button onclick="playAll()">🔊 Barcha matnni tinglash</button>
+<button class="red" onclick="stopAll()">⏹ To'xtatish</button></div>
+<div id="tabs">
+<button onclick="tab('matn')">Dars matni</button><button onclick="tab('tarjima')">Tarjima</button>
+<button onclick="tab('lugat')">Lug'at</button><button onclick="tab('gram')">Grammatika</button>
+<button onclick="tab('savol')">Savol-javob</button><button onclick="tab('bilet')">Bilet</button>
+</div><div id="content"></div>
+<script>
+let T=[
+["هَذَا رَجُلٌ، وَهَذِهِ امْرَأَةٌ.","Bu erkak, bu ayol."],
+["هَذَا بَابٌ، وَهَذِهِ نَافِذَةٌ.","Bu eshik, bu deraza."],
+["ذَلِكَ قَمَرٌ، وَتِلْكَ شَمْسٌ.","U oy, u quyosh."],
+["هَذَا طَالِبٌ، وَهَذِهِ طَالِبَةٌ.","Bu talaba (erkak), bu talaba (ayol)."],
+["الْبَابُ مَفْتُوحٌ، وَالْحَافِلَةُ سَرِيعَةٌ.","Eshik ochiq, avtobus tez."],
+["الْمَطْعَمُ كَبِيرٌ، وَالْمَطْعَمَانِ كَبِيرَانِ.","Restoran katta, ikki restoran katta."],
+["الْبِنْتُ صَغِيرَةٌ، وَالْبِنْتَانِ صَغِيرَتَانِ.","Qiz kichkina, ikki qiz kichkina."],
+["الْمُعَلِّمُ غَائِبٌ، وَالْمُعَلِّمُونَ غَائِبُونَ.","O'qituvchi yo'q, o'qituvchilar yo'q."],
+["الْمُعَلِّمَةُ غَائِبَةٌ، وَالْمُعَلِّمَاتُ غَائِبَاتٌ.","O'qituvchi ayol yo'q, o'qituvchi ayollar yo'q."],
+["الْحَمَّامُ نَظِيفٌ، وَالْحَمَّامَاتُ نَظِيفَةٌ.","Hammom toza, hammomlar toza."],
+["الْغُرْفَةُ كَبِيرَةٌ، وَالْغُرَفُ كَبِيرَةٌ.","Xona katta, xonalar katta."],
+["اِسْمِي فَاطِمَةُ، عُمْرِي أَرْبَعٌ وَعِشْرُونَ سَنَةً، أَنَا مُتَزَوِّجَةٌ وَلِي بِنْتَانِ، أَعِيشُ فِي رُوسِيَا، وَأَعْمَلُ طَبِيبَةً لِلرَّمَدِ.","Ismim Fotima, yoshim yigirma to'rt, turmush qurganman, ikki qizim bor, Rossiyada yashayman, ko'z shifokori bo'lib ishlayman."],
+["بَدَأْتُ دِرَاسَةَ الْعَرَبِيَّةِ فِي شَهْرِ مَارِسَ الْمَاضِي، وَدَرَسْتُ كِتَابَيْنِ، وَسَأَدْرُسُ الثَّالِثَ بَعْدَ أُسْبُوعٍ.","Arab tilini o'tgan mart oyida boshladim, ikki kitob o'qidim, bir haftadan keyin uchinchisini o'qiyman."],
+["نَرَى فِي السَّمَاءِ وَقْتَ الشَّمْسِ وَالْمَطَرِ سَبْعَةَ أَلْوَانٍ هِيَ: الْبَنَفْسَجِيُّ، وَالنِّيلِيُّ، وَالْأَزْرَقُ، وَالْأَخْضَرُ، وَالْأَصْفَرُ، وَالْبُرْتُقَالِيُّ، وَالْأَحْمَرُ.","Quyosh va yomg'ir payti osmonda yetti rang ko'ramiz: binafsha, to'q ko'k, ko'k, yashil, sariq, to'q sariq, qizil."]];
+let W=[["مُذَكَّرٌ","muzakkar (erkak jins)"],["مُؤَنَّثٌ","muannas (ayol jins)"],["رَجُلٌ","erkak"],["اِمْرَأَةٌ","ayol"],["أَبٌ","ota"],["أُمٌّ","ona"],["ثَوْرٌ","buqa"],["بَقَرَةٌ","sigir"],["دِيكٌ","xo'roz"],["دَجَاجَةٌ","tovuq"],["جَمَلٌ","tuya"],["نَاقَةٌ","urg'ochi tuya"],["سَاعَةٌ","soat"],["حَافِلَةٌ","avtobus"],["حَقِيبَةٌ","sumka"],["سَيَّارَةٌ","mashina"],["بَيْتٌ","uy"],["نَجْمٌ","yulduz"],["قَمَرٌ","oy"],["شَمْسٌ","quyosh"],["نَافِذَةٌ","deraza"],["بِنْتُ","qiz"],["مُعَلِّمٌ","o'qituvchi"],["مُعَلِّمَةٌ","o'qituvchi ayol"],["غَائِبٌ","yo'q, kelmagan"],["نَظِيفٌ","toza"],["طَبِيبَةٌ","shifokor ayol"],["رَمَدٌ","ko'z kasalligi"],["أَلْوَانٌ","ranglar"],["أَحْمَرُ","qizil"],["أَصْفَرُ","sariq"],["أَخْضَرُ","yashil"],["أَزْرَقُ","ko'k"],["بُرْتُقَالِيٌّ","to'q sariq"],["بَنَفْسَجِيٌّ","binafsha"],["نِيلِيٌّ","to'q ko'k"],["بُنِّيٌّ","jigarrang"],["وَرْدَةٌ","atirgul"],["نَبَاتٌ","o'simlik"]];
+let Q=[
+["أَكْمِلْ: هَذَا بَابٌ، وَ............ نَافِذَةٌ","هَذِهِ نَافِذَةٌ","هذه"],
+["أَكْمِلْ: ذَلِكَ قَمَرٌ، وَ............ شَمْسٌ","تِلْكَ شَمْسٌ","تلك"],
+["أَكْمِلْ: هَذَا طَالِبٌ، وَهَذِهِ ............","هَذِهِ طَالِبَةٌ","طالبة"],
+["مَا مُؤَنَّثُ رَجُلٍ؟","مُؤَنَّثُ رَجُلٍ امْرَأَةٌ","امرأة"],
+["مَا مُؤَنَّثُ أَبٍ؟","مُؤَنَّثُ أَبٍ أُمٌّ","أم"],
+["مَا مُؤَنَّثُ ثَوْرٍ؟","مُؤَنَّثُ ثَوْرٍ بَقَرَةٌ","بقرة"],
+["مَا مُؤَنَّثُ دِيكٍ؟","مُؤَنَّثُ دِيكٍ دَجَاجَةٌ","دجاجة"],
+["مَا مُؤَنَّثُ جَمَلٍ؟","مُؤَنَّثُ جَمَلٍ نَاقَةٌ","ناقة"],
+["صَحِّحْ: هَذَا عَائِشَةُ","هَذِهِ عَائِشَةُ","هذه"],
+["صَحِّحْ: تِلْكَ نَجْمٌ","ذَلِكَ نَجْمٌ","ذلك"],
+["صَحِّحْ: هَذَا بَقَرَةٌ","هَذِهِ بَقَرَةٌ","هذه"],
+["صَحِّحْ: ذَلِكَ شَمْسٌ","تِلْكَ شَمْسٌ","تلك"],
+["صَحِّحْ: هَذِهِ حَمْزَةُ","هَذَا حَمْزَةُ","هذا"],
+["صَحِّحْ: مَا هَذَا؟ هَذَا نَارٌ","مَا هَذِهِ؟ هَذِهِ نَارٌ","هذه"],
+["كَمْ عُمْرُ فَاطِمَةَ؟","عُمْرُهَا أَرْبَعٌ وَعِشْرُونَ سَنَةً","أربع"],
+["أَيْنَ تَعِيشُ فَاطِمَةُ؟","تَعِيشُ فِي رُوسِيَا","روسيا"],
+["مَا عَمَلُ فَاطِمَةَ؟","هِيَ طَبِيبَةٌ لِلرَّمَدِ","طبيبة"],
+["كَمْ لَوْنًا فِي أَلْوَانِ الطَّيْفِ؟","سَبْعَةُ أَلْوَانٍ","سبعة"],
+["أَكْمِلْ: هَذَا قَلَمٌ أَحْمَرُ، وَهَذِهِ وَرْدَةٌ ............","وَرْدَةٌ صَفْرَاءُ","صفراء"]];
+let qi=0,score=0,cur=null,playing=false;
+function url(t){t=t.replace(/[·.،,:;!?؟«»()]/g," ");return "https://translate.google.com/translate_tts?ie=UTF-8&total=1&idx=0&client=tw-ob&tl=ar&q="+encodeURIComponent(t)+"&textlen="+t.length}
+function card(ar,uz){return `<div class="card"><div class="ar">${ar}</div>${uz?`<div class="uz">${uz}</div>`:""}<audio controls preload="none" referrerpolicy="no-referrer" src="${url(ar)}"></audio></div>`}
+function playAll(){stopAll();playing=true;let i=0;function n(){if(!playing||i>=T.length)return;cur=new Audio(url(T[i][0]));cur.referrerPolicy="no-referrer";cur.onended=()=>{i++;n()};cur.play()}n()}
+function stopAll(){playing=false;if(cur)cur.pause();document.querySelectorAll("audio").forEach(a=>a.pause())}
+function norm(s){return s.replace(/[\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").trim()}
+function tab(t){let h="";
+if(t=="matn")T.forEach(x=>h+=card(x[0],""));
+if(t=="tarjima")T.forEach(x=>h+=card(x[0],x[1]));
+if(t=="lugat")W.forEach(x=>h+=card(x[0],x[1]));
+if(t=="gram"){
+h=`<div class="card"><h3>الْمُذَكَّرُ وَالْمُؤَنَّثُ</h3>
+<p>Muannas belgisi ko'pincha <b>ة</b>: طَالِبَةٌ، سَيَّارَةٌ، حَقِيبَةٌ</p>
+<p>Ba'zilari ة siz muannas: شَمْسٌ، نَارٌ، أُمٌّ، هِنْدُ، سَلْمَى، لَيْلَى</p>
+<p>Ba'zilari ة bilan muzakkar: حَمْزَةُ، طَلْحَةُ، مُعَاوِيَةُ</p>
+<p><b>هَذَا</b> muzakkar, <b>هَذِهِ</b> muannas, <b>ذَلِكَ</b> muzakkar, <b>تِلْكَ</b> muannas</p>
+<p>Ikki va ko'p: الْمَطْعَمَانِ كَبِيرَانِ، الْبِنْتَانِ صَغِيرَتَانِ، الْمُعَلِّمُونَ غَائِبُونَ، الْمُعَلِّمَاتُ غَائِبَاتٌ</p></div>`;
+T.forEach(x=>h+=card(x[0],x[1]));}
+if(t=="savol"){let q=Q[qi];
+h=`<div class="card"><p>Savol ${qi+1} / ${Q.length} ⭐ Ball: ${score}</p>
+<div class="ar">${q[0]}</div>
+<audio controls preload="none" referrerpolicy="no-referrer" src="${url(q[0])}"></audio>
+<p>Javobingiz:</p><input id="ans" placeholder="Arabcha yozing yoki ayting..."><p id="res"></p>
+<button onclick="speak()">🎤 Gapirib javob berish</button>
+<button onclick="check()">Javobni tekshirish</button><br>
+<button class="gray" onclick="res.innerHTML='To\\'g\\'ri javob: <span class=ar>${q[1]}</span>'">To'g'ri javobni ko'rish</button>
+<button class="white" onclick="qi=(qi+1)%Q.length;tab('savol')">Keyingi savol ▶</button></div>`;}
+if(t=="bilet"){let b=[...Q].sort(()=>.5-Math.random()).slice(0,3);
+h=`<div class="card"><h3>🎫 Bilet</h3>`+b.map((q,i)=>`<p>${i+1}. <span class="ar">${q[0]}</span></p>`).join("")+
+`<button onclick="tab('bilet')">Yangi bilet</button> <button onclick="qi=0;score=0;tab('savol')">Savol-javobga o'tish</button></div>`;}
+content.innerHTML=h;scrollTo(0,0)}
+function check(){if(norm(ans.value).includes(norm(Q[qi][2]))){score++;res.innerHTML="✅ To'g'ri! Barakalla";setTimeout(()=>{qi=(qi+1)%Q.length;tab('savol')},1200)}else res.innerHTML="❌ Yana urinib ko'ring"}
+function speak(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Bu telefonda gapirib javob ishlamaydi, yozib javob bering");return}let r=new R();r.lang="ar-EG";r.onresult=e=>ans.value=e.results[0][0].transcript;r.start()}
+tab("matn");
+</script></body></html>
