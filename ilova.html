@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ibanah 2</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#f4f6f5}
+h2{background:#0b6b4f;color:#fff;margin:0;padding:16px;text-align:center}
+button{padding:11px;margin:4px;border:0;border-radius:10px;background:#0b6b4f;color:#fff;font-size:15px}
+.white{background:#fff;color:#111;box-shadow:0 1px 4px #ccc}
+.lesson{display:block;width:92%;margin:8px auto;text-align:left}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.ar{font-size:24px;direction:rtl;text-align:right;line-height:1.9}
+.uz{color:#444;margin-top:6px}
+#tabs{text-align:center;background:#fff;padding:6px;position:sticky;top:0}
+.hide{display:none}
+</style></head><body>
+<h2>📚 Ibanah 2</h2>
+<div id="home"></div>
+<div id="view" class="hide">
+<div id="tabs">
+<button onclick="back()">⬅</button>
+<button onclick="tab('dars')">Дарс</button>
+<button onclick="tab('suhbat')">Суҳбат</button>
+<button onclick="tab('lugat')">Луғат</button>
+<button onclick="tab('fel')">Феъллар</button>
+<button onclick="tab('oyin')">Ўйин</button>
+</div>
+<h3 id="title" style="text-align:center"></h3>
+<div id="content"></div>
+</div>
+<script>window.DATA=[];</script>
+<script src="data1.js"></script><script src="data2.js"></script>
+<script src="data3.js"></script><script src="data4.js"></script>
+<script src="data5.js"></script><script src="data6.js"></script>
+<script src="data7.js"></script>
+<script>
+let cur=null,au;
+function speak(t){if(au)au.pause();au=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q="+encodeURIComponent(t));au.play();}
+DATA.forEach(d=>{
+let b=document.createElement("button");b.className="white lesson";
+b.textContent=d.title;b.onclick=()=>{cur=d;home.className="hide";view.className="";title.textContent=d.title;tab("dars");};
+home.appendChild(b);
+});
+function back(){view.className="hide";home.className="";}
+function card(ar,uz){
+return `<div class="card"><div class="ar">${ar}</div><div class="uz">${uz||""}</div>
+<button onclick="speak(this.parentNode.querySelector('.ar').innerText)">🔊 Тинглаш</button></div>`;
+}
+function tab(t){
+let h="";
+if(t=="dars")cur.text.forEach(x=>h+=card(x[0],x[1]));
+if(t=="suhbat")cur.talk.forEach(x=>h+=card(x[0],x[1]));
+if(t=="lugat")cur.words.forEach(x=>h+=card(x[0],x[1]));
+if(t=="fel")cur.verbs.forEach(x=>h+=card(x[0]+" · "+x[1]+" · "+x[2]+" · "+x[3],x[4]));
+if(t=="oyin"){
+let w=cur.words[Math.floor(Math.random()*cur.words.length)];
+let opts=[w,...cur.words.filter(x=>x!=w).sort(()=>.5-Math.random()).slice(0,3)].sort(()=>.5-Math.random());
+h=`<div class="card"><div class="ar">${w[0]}</div><p>Таржимаси қайси?</p>`+
+opts.map(o=>`<button class="white" onclick="alert('${o[1]==w[1]?"✅ Тўғри":"❌ Нотўғри"}')">${o[1]}</button>`).join("")+
+`<br><button onclick="tab('oyin')">Кейинги ▶</button></div>`;
+}
+content.innerHTML=h;scrollTo(0,0);
+}
+</script></body></html>
