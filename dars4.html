@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>4-dars</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#eef3f1}
+header{background:#0b6b4f;color:#fff;padding:18px;text-align:center}
+header h2{margin:0}header p{margin:4px}
+button{padding:11px 14px;margin:4px;border:0;border-radius:10px;background:#0b6b4f;color:#fff;font-size:15px}
+.white{background:#fff;color:#111;box-shadow:0 1px 4px #bbb}.red{background:#c0392b}.gray{background:#666}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.ar{font-size:25px;direction:rtl;text-align:right;line-height:1.9}
+.uz{color:#444;margin:6px 0}audio{width:100%;margin-top:6px}
+#tabs{text-align:center;background:#fff;padding:6px;position:sticky;top:0}
+#top{text-align:center;padding:8px}
+input{width:92%;padding:13px;font-size:20px;border:1px solid #aaa;border-radius:10px;direction:rtl;text-align:right}
+</style></head><body>
+<header><h2>📚 4-dars · أَنْوَاعُ الْأَفْعَالِ</h2><p>Fe'l turlari · Arab tili darsligi</p></header>
+<div id="top"><button onclick="playAll()">🔊 Barcha matnni tinglash</button>
+<button class="red" onclick="stopAll()">⏹ To'xtatish</button></div>
+<div id="tabs">
+<button onclick="tab('matn')">Dars matni</button><button onclick="tab('tarjima')">Tarjima</button>
+<button onclick="tab('lugat')">Lug'at</button><button onclick="tab('gram')">Grammatika</button>
+<button onclick="tab('savol')">Savol-javob</button><button onclick="tab('bilet')">Bilet</button>
+</div><div id="content"></div>
+<script>
+let T=[
+["سَبَّحَ لِلَّهِ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ","Osmondagi va yerdagi narsalar Allohga tasbeh aytdi. (o'tgan: سَبَّحَ)"],
+["خَرَجَ مَحْمُودٌ مِنَ الْمَطَارِ","Mahmud aeroportdan chiqdi. (o'tgan: خَرَجَ)"],
+["سَارَتِ السَّيَّارَةُ فِي الطَّرِيقِ","Mashina yo'lda yurdi. (o'tgan: سَارَ)"],
+["فَرِحَ مَحْمُودٌ كَثِيرًا","Mahmud juda xursand bo'ldi. (o'tgan: فَرِحَ)"],
+["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Sengagina ibodat qilamiz, Sendangina yordam so'raymiz. (hozirgi: نَعْبُدُ، نَسْتَعِينُ)"],
+["لَا أَعْبُدُ مَا تَعْبُدُونَ","Men siz ibodat qiladigan narsaga ibodat qilmayman. (hozirgi)"],
+["كَمْ تَدْفَعُ لِسَيَّارَةِ الْأُجْرَةِ؟","Taksiga qancha to'laysan? (hozirgi: تَدْفَعُ)"],
+["تَمْشِي الْحَافِلَاتُ فِي الطَّرِيقِ","Avtobuslar yo'lda yuradi. (hozirgi: تَمْشِي)"],
+["رِجَالُ الشُّرْطَةِ يُنَظِّمُونَ الْمُرُورَ","Politsiyachilar harakatni tartibga soladi. (hozirgi: يُنَظِّمُونَ)"],
+["اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ","Yaratgan Robbing nomi bilan o'qi. (buyruq: اِقْرَأْ)"],
+["اِحْفَظِ اللَّهَ يَحْفَظْكَ","Allohni saqla, U seni saqlaydi. (buyruq: اِحْفَظْ)"],
+["اِرْكَبِ السَّيَّارَةَ","Mashinaga chiq. (buyruq: اِرْكَبْ)"],
+["اِدْفَعِ الْحِسَابَ","Hisobni to'la. (buyruq: اِدْفَعْ)"],
+["قُلْ هُوَ اللَّهُ أَحَدٌ","Ayt: U Alloh birdir. (buyruq: قُلْ)"],
+["آمِنُوا بِمَا نَزَّلْنَا","Biz nozil qilganga iymon keltiringlar. (buyruq: آمِنُوا)"]];
+let W=[["فِعْلٌ","fe'l"],["مَاضٍ","o'tgan zamon"],["مُضَارِعٌ","hozirgi-kelasi zamon"],["أَمْرٌ","buyruq"],["أَنْوَاعٌ","turlar"],["سَبَّحَ","tasbeh aytdi"],["عَبَدَ","ibodat qildi"],["اِسْتَعَانَ","yordam so'radi"],["حَفِظَ","saqladi"],["خَلَقَ","yaratdi"],["آمَنَ","iymon keltirdi"],["سَمَاوَاتٌ","osmonlar"],["أَرْضٌ","yer"],["حِسَابٌ","hisob"],["حَافِلَةٌ","avtobus"],["مُرُورٌ","harakat"]];
+let Q=[
+["مَا نَوْعُ الْفِعْلِ: شَكَرَ الطَّالِبُ الْأُسْتَاذَ؟","شَكَرَ فِعْلٌ مَاضٍ","ماض"],
+["مَا نَوْعُ الْفِعْلِ: اُكْتُبِ الدَّرْسَ؟","اُكْتُبْ فِعْلُ أَمْرٍ","أمر"],
+["مَا نَوْعُ الْفِعْلِ: لَمْ يَلِدْ وَلَمْ يُولَدْ؟","يَلِدْ فِعْلٌ مُضَارِعٌ","مضارع"],
+["مَا نَوْعُ الْفِعْلِ: إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ؟","أَعْطَيْنَا فِعْلٌ مَاضٍ","ماض"],
+["مَا نَوْعُ الْفِعْلِ: فَصَلِّ؟","صَلِّ فِعْلُ أَمْرٍ","أمر"],
+["أَكْمِلْ: ............ الْمُوَظَّفُ الْحَقَائِبَ","وَزَنَ الْمُوَظَّفُ الْحَقَائِبَ","وزن"],
+["أَكْمِلْ: ............ الطِّفْلُ عَلَى السَّرِيرِ","نَامَ الطِّفْلُ عَلَى السَّرِيرِ","نام"],
+["أَكْمِلْ: ............ الْبِنْتُ الْقَلَمَ مِنْ أُمِّهَا","تَأْخُذُ الْبِنْتُ الْقَلَمَ مِنْ أُمِّهَا","تأخذ"],
+["أَكْمِلْ: ............ مِنَ الْحَافِلَةِ فِي الْمَحَطَّةِ","اِنْزِلْ مِنَ الْحَافِلَةِ فِي الْمَحَطَّةِ","انزل"],
+["أَكْمِلْ: ............ الْأُجْرَةَ قَبْلَ أَنْ نَنْزِلَ","نَدْفَعُ الْأُجْرَةَ قَبْلَ أَنْ نَنْزِلَ","ندفع"],
+["أَكْمِلْ: ............ كَلَامَ الْأُسْتَاذِ","اِسْمَعْ كَلَامَ الْأُسْتَاذِ","اسمع"],
+["أَكْمِلْ: بَارَكَ اللَّهُ فِيكَ، أَكْمِلْ بِفِعْلٍ: ............ اللَّهُ فِيكَ","بَارَكَ اللَّهُ فِيكَ","بارك"],
+["حَوِّلْ إِلَى الْمُضَارِعِ: نَظَرَ مَحْمُودٌ إِلَى النَّافِذَةِ","يَنْظُرُ مَحْمُودٌ إِلَى النَّافِذَةِ","ينظر"],
+["حَوِّلْ إِلَى الْمُضَارِعِ: فَتَحَ السَّائِقُ الْبَابَ","يَفْتَحُ السَّائِقُ الْبَابَ","يفتح"],
+["حَوِّلْ إِلَى الْمُضَارِعِ: سَجَدَ الْإِمَامُ لِلَّهِ","يَسْجُدُ الْإِمَامُ لِلَّهِ","يسجد"],
+["حَوِّلْ إِلَى الْمُضَارِعِ: وَصَلَتْ فَاطِمَةُ إِلَى الْبَيْتِ","تَصِلُ فَاطِمَةُ إِلَى الْبَيْتِ","تصل"],
+["حَوِّلْ إِلَى الْمُضَارِعِ: سَمِعَتِ الطَّالِبَةُ الدَّرْسَ","تَسْمَعُ الطَّالِبَةُ الدَّرْسَ","تسمع"],
+["حَوِّلْ إِلَى الْأَمْرِ: يَدْخُلُ مَحْمُودٌ الصَّالَةَ","اُدْخُلِ الصَّالَةَ","ادخل"],
+["حَوِّلْ إِلَى الْأَمْرِ: يَضَعُ الرَّاكِبُ الْجَوَازَ فِي الْحَقِيبَةِ","ضَعِ الْجَوَازَ فِي الْحَقِيبَةِ","ضع"],
+["حَوِّلْ إِلَى الْأَمْرِ: نُشَاهِدُ فِي الطَّرِيقِ جُسُورًا","شَاهِدْ فِي الطَّرِيقِ جُسُورًا","شاهد"],
+["اُكْتُبِ الْأَمْرَ: يَفْتَحُ، ............ الْبَابَ يَا مُحَمَّدُ","اِفْتَحِ الْبَابَ يَا مُحَمَّدُ","افتح"],
+["اُكْتُبِ الْأَمْرَ: تَغْسِلُ، ............ الْمَلَابِسَ يَا سَارَةُ","اِغْسِلِي الْمَلَابِسَ يَا سَارَةُ","اغسلي"],
+["اُكْتُبِ الْأَمْرَ: يَسْمَعُونَ، ............ الدَّرْسَ يَا طُلَّابُ","اِسْمَعُوا الدَّرْسَ يَا طُلَّابُ","اسمعوا"],
+["اُكْتُبِ الْأَمْرَ: يَقْرَأُ، ............ يَا مُحَمَّدُ","اِقْرَأْ يَا مُحَمَّدُ","اقرأ"]];
+let qi=0,score=0,cur=null,playing=false;
+function url(t){t=t.replace(/[·.،,:;!?؟«»()]/g," ");return "https://translate.google.com/translate_tts?ie=UTF-8&total=1&idx=0&client=tw-ob&tl=ar&q="+encodeURIComponent(t)+"&textlen="+t.length}
+function card(ar,uz){return `<div class="card"><div class="ar">${ar}</div>${uz?`<div class="uz">${uz}</div>`:""}<audio controls preload="none" referrerpolicy="no-referrer" src="${url(ar)}"></audio></div>`}
+function playAll(){stopAll();playing=true;let i=0;function n(){if(!playing||i>=T.length)return;cur=new Audio(url(T[i][0]));cur.referrerPolicy="no-referrer";cur.onended=()=>{i++;n()};cur.play()}n()}
+function stopAll(){playing=false;if(cur)cur.pause();document.querySelectorAll("audio").forEach(a=>a.pause())}
+function norm(s){return s.replace(/[\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").trim()}
+function tab(t){let h="";
+if(t=="matn")T.forEach(x=>h+=card(x[0],""));
+if(t=="tarjima")T.forEach(x=>h+=card(x[0],x[1]));
+if(t=="lugat")W.forEach(x=>h+=card(x[0],x[1]));
+if(t=="gram"){
+h=`<div class="card"><h3>الْأَفْعَالُ ثَلَاثَةُ أَنْوَاعٍ</h3>
+<p><b>1. فِعْلٌ مَاضٍ</b> — o'tgan zamon: خَرَجَ، سَارَ، فَرِحَ</p>
+<p><b>2. فِعْلٌ مُضَارِعٌ</b> — hozirgi zamon: نَعْبُدُ، تَدْفَعُ، يُنَظِّمُونَ</p>
+<p><b>3. فِعْلُ أَمْرٍ</b> — buyruq: اِقْرَأْ، اِرْكَبْ، قُلْ</p>
+<p>Fe'l ish va zamonni bildiradi. مُحَمَّدٌ، بَابٌ، شَجَرَةٌ — bular fe'l emas, ism.</p></div>`;
+T.forEach(x=>h+=card(x[0],x[1]));}
+if(t=="savol"){let q=Q[qi];
+h=`<div class="card"><p>Savol ${qi+1} / ${Q.length} ⭐ Ball: ${score}</p>
+<div class="ar">${q[0]}</div>
+<audio controls preload="none" referrerpolicy="no-referrer" src="${url(q[0])}"></audio>
+<p>Javobingiz:</p><input id="ans" placeholder="Arabcha yozing yoki ayting..."><p id="res"></p>
+<button onclick="speak()">🎤 Gapirib javob berish</button>
+<button onclick="check()">Javobni tekshirish</button><br>
+<button class="gray" onclick="res.innerHTML='To\\'g\\'ri javob: <span class=ar>${q[1]}</span>'">To'g'ri javobni ko'rish</button>
+<button class="white" onclick="qi=(qi+1)%Q.length;tab('savol')">Keyingi savol ▶</button></div>`;}
+if(t=="bilet"){let b=[...Q].sort(()=>.5-Math.random()).slice(0,3);
+h=`<div class="card"><h3>🎫 Bilet</h3>`+b.map((q,i)=>`<p>${i+1}. <span class="ar">${q[0]}</span></p>`).join("")+
+`<button onclick="tab('bilet')">Yangi bilet</button> <button onclick="qi=0;score=0;tab('savol')">Savol-javobga o'tish</button></div>`;}
+content.innerHTML=h;scrollTo(0,0)}
+function check(){if(norm(ans.value).includes(norm(Q[qi][2]))){score++;res.innerHTML="✅ To'g'ri! Barakalla";setTimeout(()=>{qi=(qi+1)%Q.length;tab('savol')},1200)}else res.innerHTML="❌ Yana urinib ko'ring"}
+function speak(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Bu telefonda gapirib javob ishlamaydi, yozib javob bering");return}let r=new R();r.lang="ar-EG";r.onresult=e=>ans.value=e.results[0][0].transcript;r.start()}
+tab("matn");
+</script></body></html>
