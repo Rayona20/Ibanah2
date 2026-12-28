@@ -1,6 +1,37 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ibanah - Араб тили</title>
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ibanah 2</title><style>
+body{font-family:Arial;margin:0;background:#eef8f3;text-align:center;color:#123}
+header{background:#087a72;color:#fff;padding:30px}
+.card{background:#fff;margin:15px;padding:20px;border-radius:18px;box-shadow:0 3px 12px #0002}
+button{display:block;width:100%;margin:8px 0;padding:16px;border:0;border-radius:14px;background:#e6f5f1;font-size:19px}
+.ar{font-size:34px;color:#087a72;line-height:1.7}
+.big{background:#087a72;color:#fff}
+</style></head><body>
+<header><h1>🌙 Ibanah 2</h1><p>PDF китоб бўйича 1-19 дарслар</p></header>
+<div class="card" id="menu"></div>
+<div class="card" id="lesson" style="display:none"></div>
+<script>
+const D=[
+[1,"مَحْمُودٌ فِي الْمَطَارِ","Маҳмуд аэропортда"],
+[2,"الْجُمْلَةُ الْمُفِيدَةُ","Фойдали жумла"],
+[3,"الطَّرِيقُ إِلَى الْمَدِينَةِ","Шаҳарга йўл"],
+[4,"الدَّرْسُ الرَّابِعُ","4-дарс"],[5,"الدَّرْسُ الْخَامِسُ","5-дарс"],
+[6,"الدَّرْسُ السَّادِسُ","6-дарс"],[7,"الدَّرْسُ السَّابِعُ","7-дарс"],
+[8,"الدَّرْسُ الثَّامِنُ","8-дарс"],[9,"الدَّرْسُ التَّاسِعُ","9-дарс"],
+[10,"الدَّرْسُ الْعَاشِرُ","10-дарс"],[11,"الدَّرْسُ الْحَادِيَ عَشَرَ","11-дарс"],
+[12,"الضَّمَائِرُ الْمُتَّصِلَةُ","Туташ олмошлар"],
+[13,"مَحْمُودٌ فِي الْمَطْعَمِ","Маҳмуд ресторанда"],
+[14,"النَّكِرَةُ وَالْمَعْرِفَةُ","Ноаниқ ва аниқ исм"],
+[15,"الدَّرْسُ الْخَامِسَ عَشَرَ","15-дарс"],
+[16,"حُرُوفُ الْجَرِّ","Жар ҳарфлари"],
+[17,"زِيَارَةٌ إِلَى مَعْرِضِ الْكِتَابِ","Китоб кўргазмасига зиёрат"],
+[18,"الْأَسْمَاءُ الْمَوْصُولَةُ","Мавсул исмлар"],
+[19,"الدَّرْسُ التَّاسِعَ عَشَرَ","19-дарс"]];
+function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";speechSynthesis.speak(u)}
+D.forEach(d=>{let b=document.createElement("button");
+b.innerHTML=d[0]+"-дарс · "+d[2]+"<br><span class='ar'>"+d[1]+"</span>";
+b.onclick=()=>{lesson.style.display="block";
+lesson.innerHTML="<h2>"+d[0]+"-дарс</h2><div class='ar'>"+d[1]+"</div><p>"+d[2]+"</p><button class='big' onclick=\"speak('"+d[1]+"')\">🔊 Тинглаш</button>";
+lesson.scrollIntoView()};menu.appendChild(b)});
+</script></body></html>
