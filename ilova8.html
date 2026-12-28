@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>1-dars</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#eef3f1;color:#123}
+header{background:#0b6b4f;color:#fff;padding:18px;text-align:center}
+header h2{margin:0}header p{margin:4px;opacity:.9}
+button{padding:11px 14px;margin:4px;border:0;border-radius:10px;background:#0b6b4f;color:#fff;font-size:15px}
+.white{background:#fff;color:#111;box-shadow:0 1px 4px #bbb}
+.red{background:#c0392b}.gray{background:#666}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.ar{font-size:25px;direction:rtl;text-align:right;line-height:1.9}
+.uz{color:#444;margin:6px 0}
+audio{width:100%;margin-top:6px}
+#tabs{text-align:center;background:#fff;padding:6px;position:sticky;top:0;z-index:5}
+#top{text-align:center;padding:8px}
+input{width:92%;padding:13px;font-size:20px;border:1px solid #aaa;border-radius:10px;direction:rtl;text-align:right}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #ddd;padding:8px;font-size:19px}
+</style></head><body>
+<header><h2>📚 1-dars · Mahmud aeroportda</h2><p>Arab tili darsligi · Boshlang'ich</p></header>
+<div id="top">
+<button onclick="playAll()">🔊 Barcha matnni tinglash</button>
+<button class="red" onclick="stopAll()">⏹ To'xtatish</button>
+</div>
+<div id="tabs">
+<button onclick="tab('matn')">Dars matni</button>
+<button onclick="tab('tarjima')">Tarjima</button>
+<button onclick="tab('lugat')">Lug'at</button>
+<button onclick="tab('gram')">Grammatika</button>
+<button onclick="tab('savol')">Savol-javob</button>
+<button onclick="tab('bilet')">Bilet</button>
+</div>
+<div id="content"></div>
+<script>
+let T=[
+["وَصَلَ مَحْمُودٌ، وَهُوَ طَالِبٌ جَدِيدٌ، مِنْ بَلَدِهِ إِلَى مَطَارِ الْقَاهِرَةِ بِالطَّائِرَةِ الْمِصْرِيَّةِ.","Mahmud, u yangi tolib, o'z yurtidan Qohira aeroportiga Misr samolyotida yetib keldi."],
+["نَزَلَ مَحْمُودٌ مِنَ الطَّائِرَةِ وَدَخَلَ الْمَطَارَ.","Mahmud samolyotdan tushdi va aeroportga kirdi."],
+["الْمُوَظَّفُ: أَهْلًا وَسَهْلًا، جَوَازُكَ؟","Xodim: Xush kelibsiz, pasporting?"],
+["مَحْمُودٌ: تَفَضَّلْ، هَذَا جَوَازِي.","Mahmud: Marhamat, bu pasportim."],
+["خَتَمَ الْمُوَظَّفُ الْجَوَازَ وَأَعْطَاهُ لِمَحْمُودٍ.","Xodim pasportga muhr bosdi va Mahmudga berdi."],
+["الْمُوَظَّفُ: أَيْنَ حَقِيبَتُكَ؟","Xodim: Sumkang qayerda?"],
+["مَحْمُودٌ: هَذِهِ حَقِيبَتِي.","Mahmud: Bu sumkam."],
+["الْمُوَظَّفُ: هَلْ مَعَكَ وَزْنٌ زَائِدٌ؟","Xodim: Senda ortiqcha yuk bormi?"],
+["مَحْمُودٌ: نَعَمْ، مَعِي عَشَرَةُ كِيلُو جِرَامَاتٍ زَائِدَةٌ.","Mahmud: Ha, menda o'n kilogramm ortiqcha bor."],
+["الْمُوَظَّفُ: اِدْفَعْ مِئَةَ جُنَيْهٍ فِي الْخَزِينَةِ.","Xodim: Kassaga yuz junayh to'la."],
+["ذَهَبَ مَحْمُودٌ إِلَى الْخَزِينَةِ وَدَفَعَ الْمَالَ.","Mahmud kassaga bordi va pulni to'ladi."],
+["مَحْمُودٌ: شُكْرًا لَكَ.","Mahmud: Rahmat sizga."],
+["الْمُوَظَّفُ: عَفْوًا، أَهْلًا بِكَ فِي مِصْرَ.","Xodim: Arzimaydi, Misrga xush kelibsan."],
+["خَرَجَ مَحْمُودٌ مِنَ الْمَطَارِ.","Mahmud aeroportdan chiqdi."]];
+let W=[["مَطَارٌ","aeroport"],["طَائِرَةٌ","samolyot"],["بَلَدٌ","yurt"],["جَدِيدٌ","yangi"],["طَالِبٌ","tolib"],["مُوَظَّفٌ","xodim"],["جَوَازٌ","pasport"],["حَقِيبَةٌ","sumka"],["وَزْنٌ زَائِدٌ","ortiqcha yuk"],["خَزِينَةٌ","kassa"],["مَالٌ","pul"],["أَهْلًا وَسَهْلًا","xush kelibsiz"],["تَفَضَّلْ","marhamat"],["شُكْرًا","rahmat"],["عَفْوًا","arzimaydi"]];
+let V=[["وَصَلَ","يَصِلُ","صِلْ","وُصُولٌ","yetib kelmoq"],["نَزَلَ","يَنْزِلُ","اِنْزِلْ","نُزُولٌ","tushmoq"],["دَخَلَ","يَدْخُلُ","اُدْخُلْ","دُخُولٌ","kirmoq"],["خَرَجَ","يَخْرُجُ","اُخْرُجْ","خُرُوجٌ","chiqmoq"],["خَتَمَ","يَخْتِمُ","اِخْتِمْ","خَتْمٌ","muhr bosmoq"],["دَفَعَ","يَدْفَعُ","اِدْفَعْ","دَفْعٌ","to'lamoq"],["ذَهَبَ","يَذْهَبُ","اِذْهَبْ","ذَهَابٌ","bormoq"],["سَأَلَ","يَسْأَلُ","اِسْأَلْ","سُؤَالٌ","so'ramoq"]];
+let Q=[
+["مَنْ مَحْمُودٌ؟","هُوَ طَالِبٌ جَدِيدٌ","طالب"],
+["مِنْ أَيْنَ وَصَلَ مَحْمُودٌ؟","وَصَلَ مِنْ بَلَدِهِ","بلد"],
+["إِلَى أَيْنَ وَصَلَ مَحْمُودٌ؟","وَصَلَ إِلَى مَطَارِ الْقَاهِرَةِ","مطار"],
+["بِمَ وَصَلَ مَحْمُودٌ؟","وَصَلَ بِالطَّائِرَةِ الْمِصْرِيَّةِ","طائرة"],
+["هَلْ مَعَ مَحْمُودٍ وَزْنٌ زَائِدٌ؟","نَعَمْ، مَعَهُ عَشَرَةُ كِيلُو جِرَامَاتٍ زَائِدَةٌ","نعم"],
+["كَمْ دَفَعَ مَحْمُودٌ؟","دَفَعَ مِئَةَ جُنَيْهٍ","مئة"],
+["أَيْنَ دَفَعَ مَحْمُودٌ الْمَالَ؟","دَفَعَ الْمَالَ فِي الْخَزِينَةِ","خزينة"]];
+let qi=0,score=0,curAudio=null,playing=false;
+function url(t){t=t.replace(/[·.،,:;!?؟«»()]/g," ");return "https://translate.google.com/translate_tts?ie=UTF-8&total=1&idx=0&client=tw-ob&tl=ar&q="+encodeURIComponent(t)+"&textlen="+t.length}
+function card(ar,uz){return `<div class="card"><div class="ar">${ar}</div>${uz?`<div class="uz">${uz}</div>`:""}<audio controls preload="none" referrerpolicy="no-referrer" src="${url(ar)}"></audio></div>`}
+function playAll(){stopAll();playing=true;let i=0;function next(){if(!playing||i>=T.length)return;curAudio=new Audio(url(T[i][0]));curAudio.referrerPolicy="no-referrer";curAudio.onended=()=>{i++;next()};curAudio.play()}next()}
+function stopAll(){playing=false;if(curAudio)curAudio.pause();document.querySelectorAll("audio").forEach(a=>a.pause())}
+function norm(s){return s.replace(/[\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").trim()}
+function tab(t){
+let h="";
+if(t=="matn")T.forEach(x=>h+=card(x[0],""));
+if(t=="tarjima")T.forEach(x=>h+=card(x[0],x[1]));
+if(t=="lugat")W.forEach(x=>h+=card(x[0],x[1]));
+if(t=="gram"){
+h=`<div class="card"><b>O'tgan zamon fe'li</b><p>وَصَلَ = yetib keldi, نَزَلَ = tushdi, دَخَلَ = kirdi, خَرَجَ = chiqdi</p><p><b>مِنْ</b> = -dan &nbsp; <b>إِلَى</b> = -ga &nbsp; <b>فِي</b> = -da &nbsp; <b>بِ</b> = bilan / -da</p></div>`;
+h+=`<div class="card"><table><tr><td><b>O'tgan</b></td><td><b>Hozirgi</b></td><td><b>Buyruq</b></td><td><b>Masdar</b></td><td><b>Ma'nosi</b></td></tr>`+
+V.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join("")+`</table></div>`;
+V.forEach(x=>h+=card(x[0]+" "+x[1]+" "+x[2]+" "+x[3],x[4]));
+}
+if(t=="savol"){
+let q=Q[qi];
+h=`<div class="card"><p>Savol ${qi+1} / ${Q.length} &nbsp; ⭐ Ball: ${score}</p>
+<div class="ar">${q[0]}</div>
+<audio controls preload="none" referrerpolicy="no-referrer" src="${url(q[0])}"></audio>
+<p>Javobingiz:</p>
+<input id="ans" placeholder="Arabcha yozing yoki ayting...">
+<p id="res"></p>
+<button onclick="speak()">🎤 Gapirib javob berish</button>
+<button onclick="check()">Javobni tekshirish</button><br>
+<button class="gray" onclick="res.innerHTML='To\\'g\\'ri javob: <span class=ar>${q[1]}</span>'">To'g'ri javobni ko'rish</button>
+<button class="white" onclick="qi=(qi+1)%Q.length;tab('savol')">Keyingi savol ▶</button>
+</div>`;
+}
+if(t=="bilet"){
+let b=[...Q].sort(()=>.5-Math.random()).slice(0,3);
+h=`<div class="card"><h3>🎫 Bilet</h3>`+b.map((q,i)=>`<p>${i+1}. <span class="ar">${q[0]}</span></p>`).join("")+
+`<button onclick="tab('bilet')">Yangi bilet</button> <button onclick="qi=0;score=0;tab('savol')">Savol-javobga o'tish</button></div>`;
+}
+content.innerHTML=h;scrollTo(0,0);
+}
+function check(){
+let a=norm(ans.value),key=norm(Q[qi][2]);
+if(a.includes(key)){score++;res.innerHTML="✅ To'g'ri! Barakalla";setTimeout(()=>{qi=(qi+1)%Q.length;tab('savol')},1200)}
+else res.innerHTML="❌ Yana urinib ko'ring";
+}
+function speak(){
+let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){alert("Bu telefonda gapirib javob ishlamaydi, yozib javob bering");return}
+let r=new R();r.lang="ar-EG";r.onresult=e=>{ans.value=e.results[0][0].transcript};r.start();
+}
+tab("matn");
+</script></body></html>
