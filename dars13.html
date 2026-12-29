@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>13-dars</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#eef3f1}
+header{background:#0b6b4f;color:#fff;padding:18px;text-align:center}
+header h2{margin:0}header p{margin:4px}
+button{padding:11px 14px;margin:4px;border:0;border-radius:10px;background:#0b6b4f;color:#fff;font-size:15px}
+.white{background:#fff;color:#111;box-shadow:0 1px 4px #bbb}.red{background:#c0392b}.gray{background:#666}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.ar{font-size:25px;direction:rtl;text-align:right;line-height:1.9}
+.uz{color:#444;margin:6px 0}audio{width:100%;margin-top:6px}
+#tabs{text-align:center;background:#fff;padding:6px;position:sticky;top:0}
+#top{text-align:center;padding:8px}
+input{width:92%;padding:13px;font-size:20px;border:1px solid #aaa;border-radius:10px;direction:rtl;text-align:right}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #ddd;padding:8px;font-size:18px}
+</style></head><body>
+<header><h2>📚 13-dars · مَحْمُودٌ فِي الْمَطْعَمِ</h2><p>Mahmud restoranda · Arab tili darsligi</p></header>
+<div id="top"><button onclick="playAll()">🔊 Barcha matnni tinglash</button>
+<button class="red" onclick="stopAll()">⏹ To'xtatish</button></div>
+<div id="tabs">
+<button onclick="tab('matn')">Dars matni</button><button onclick="tab('tarjima')">Tarjima</button>
+<button onclick="tab('lugat')">Lug'at</button><button onclick="tab('gram')">Grammatika</button>
+<button onclick="tab('savol')">Savol-javob</button><button onclick="tab('bilet')">Bilet</button>
+</div><div id="content"></div>
+<script>
+let T=[
+["مَحْمُودٌ: اِسْتَيْقِظْ يَا عَبْدَ الرَّحْمَنِ حَتَّى نُصَلِّيَ الْعَصْرَ.","Mahmud: Uyg'on Abdurahmon, asr o'qiylik."],
+["عَبْدُ الرَّحْمَنِ: نَعَمْ، اِنْتَظِرْ ثَلَاثَ دَقَائِقَ، سَأَتَوَضَّأُ وَأَذْهَبُ مَعَكَ إِلَى الْمَسْجِدِ.","Abdurahmon: Ha, uch daqiqa kut, tahorat olib sen bilan masjidga boraman."],
+["يَذْهَبُ الصَّدِيقَانِ إِلَى الْمَسْجِدِ وَبَعْدَ الصَّلَاةِ:","Ikki do'st masjidga boradi, namozdan keyin:"],
+["مَحْمُودٌ: أَنَا جَوْعَانُ، أَيْنَ الْمَطْعَمُ؟","Mahmud: Ochman, restoran qayerda?"],
+["عَبْدُ الرَّحْمَنِ: فِي آخِرِ الشَّارِعِ مَطْعَمٌ لِلْأَسْمَاكِ، هَلْ تَأْكُلُ سَمَكًا؟","Abdurahmon: Ko'cha oxirida baliq restorani bor, baliq yeysanmi?"],
+["مَحْمُودٌ: نَعَمْ، السَّمَكُ طَعَامٌ جَيِّدٌ.","Mahmud: Ha, baliq yaxshi ovqat."],
+["يَدْخُلُ الصَّدِيقَانِ الْمَطْعَمَ.","Ikki do'st restoranga kiradi."],
+["عَبْدُ الرَّحْمَنِ: السَّلَامُ عَلَيْكُمْ.","Abdurahmon: Assalomu alaykum."],
+["عَامِلُ الْمَطْعَمِ: وَعَلَيْكُمُ السَّلَامُ، أَهْلًا وَسَهْلًا، اِجْلِسَا، هَذِهِ قَائِمَةُ الطَّعَامِ.","Restoran xodimi: Va alaykumussalom, xush kelibsizlar, o'tiringlar, bu ovqat ro'yxati (menyu)."],
+["عَبْدُ الرَّحْمَنِ: اُنْظُرْ، هُنَا سَمَكٌ مَقْلِيٌّ وَمَشْوِيٌّ، وَجَمْبَرِيٌّ، وَأَرُزٌّ وَسَمَكٌ فِي الْفُرْنِ.","Abdurahmon: Qara, bu yerda qovurilgan, qovurilgan (gril) baliq, qisqichbaqa, guruch va pechdagi baliq bor."],
+["مَحْمُودٌ: سَآكُلُ سَمَكَةً مَشْوِيَّةً، وَجَمْبَرِيًّا، وَسَمَكَةً فِي الْفُرْنِ، وَطَبَقًا مِنَ الْأَرُزِّ، وَسَلَطَةً.","Mahmud: Gril baliq, qisqichbaqa, pechdagi baliq, bir tarelka guruch va salat yeyman."],
+["عَبْدُ الرَّحْمَنِ: جَيِّدٌ، وَأَنَا سَآكُلُ مِثْلَكَ.","Abdurahmon: Yaxshi, men ham sendek yeyman."],
+["يَطْلُبُ عَبْدُ الرَّحْمَنِ الطَّعَامَ، وَبَعْدَ قَلِيلٍ يُحْضِرُ الْعَامِلُ أَدَوَاتِ الْمَائِدَةِ: طَبَقَيْنِ صَغِيرَيْنِ، وَطَبَقَيْنِ كَبِيرَيْنِ، وَكُوبَيْنِ، وَزُجَاجَتَيْنِ لِلْمَاءِ، وَشَوْكَتَيْنِ وَمِلْعَقَتَيْنِ وَسِكِّينَيْنِ.","Abdurahmon ovqat buyuradi, birozdan keyin xodim dasturxon asboblarini keltiradi: ikki kichik, ikki katta tarelka, ikki stakan, ikki suv shishasi, ikki sanchqi, qoshiq va pichoq."],
+["مَحْمُودٌ: أَنَا جَائِعٌ جِدًّا، تَأَخَّرَ الطَّعَامُ.","Mahmud: Juda ochman, ovqat kechikdi."],
+["عَبْدُ الرَّحْمَنِ: سَيَأْتِي الطَّعَامُ بَعْدَ عَشْرِ دَقَائِقَ تَقْرِيبًا.","Abdurahmon: Ovqat taxminan o'n daqiqadan keyin keladi."],
+["يُحْضِرُ الْعَامِلُ الطَّعَامَ، وَيَأْكُلُ الصَّدِيقَانِ ثُمَّ يَشْرَبَانِ الْعَصِيرَ.","Xodim ovqatni keltiradi, ikki do'st yeydi, keyin sharbat ichadi."],
+["عَبْدُ الرَّحْمَنِ: هَلِ الطَّعَامُ جَيِّدٌ؟","Abdurahmon: Ovqat yaxshimi?"],
+["مَحْمُودٌ: نَعَمْ نَعَمْ، سَآكُلُ مِنْهُ كُلَّ يَوْمٍ.","Mahmud: Ha ha, har kuni bundan yeyman."],
+["يَضْحَكُ عَبْدُ الرَّحْمَنِ وَيُنَادِي الْعَامِلَ: قَائِمَةَ الْحِسَابِ مِنْ فَضْلِكَ.","Abdurahmon kulib xodimni chaqiradi: hisob ro'yxatini bering, iltimos."],
+["مَحْمُودٌ: سَأَدْفَعُ الْحِسَابَ.","Mahmud: Hisobni to'layman."],
+["عَبْدُ الرَّحْمَنِ: لَا، هَذَا حِسَابٌ كَبِيرٌ.","Abdurahmon: Yo'q, bu katta hisob."],
+["مَحْمُودٌ: لَا، أَنْتَ ضَيْفِي الْيَوْمَ.","Mahmud: Yo'q, bugun sen mehmonimsan."],
+["عَبْدُ الرَّحْمَنِ: جَزَاكَ اللَّهُ خَيْرًا.","Abdurahmon: Alloh yaxshilik bersin."]];
+let W=[["دَقِيقَةٌ","daqiqa (دَقَائِقُ)"],["مَطْعَمٌ","restoran (مَطَاعِمُ)"],["جَائِعٌ","och (جِيَاعٌ)"],["قَائِمَةٌ","ro'yxat (قَوَائِمُ)"],["سَلَطَةٌ","salat (سَلَطَاتٌ)"],["أَدَاةٌ","asbob (أَدَوَاتٌ)"],["ضَيْفٌ","mehmon (ضُيُوفٌ)"],["سِكِّينٌ","pichoq (سَكَاكِينُ)"],["عَصِيرٌ","sharbat (عَصَائِرُ)"],["نَوْعٌ","tur (أَنْوَاعٌ)"],["شَوْكَةٌ","sanchqi (شَوْكٌ)"],["عَامِلٌ","xodim (عُمَّالٌ)"],["طَرِيقَةٌ","usul (طُرُقٌ)"],["جَوْعَانُ","och, ziddi شَبْعَانُ"],["اِسْتَيْقِظْ","uyg'on, ziddi نَمْ"],["بَعْدَ","keyin, ziddi قَبْلَ"],["جَيِّدٌ","yaxshi, ziddi رَدِيءٌ"],["سَمَكٌ","baliq"],["مَقْلِيٌّ","qovurilgan"],["مَشْوِيٌّ","gril qilingan"],["جَمْبَرِيٌّ","qisqichbaqa"],["فُرْنٌ","pech"],["أَرُزٌّ","guruch"],["طَبَقٌ","tarelka"],["مَائِدَةٌ","dasturxon"],["كُوبٌ","stakan"],["مِلْعَقَةٌ","qoshiq"],["تَقْرِيبًا","taxminan"],["وَجْبَةٌ","ovqatlanish"],["غَدَاءٌ","tushlik"],["عَشَاءٌ","kechki ovqat"],["فُطُورٌ","nonushta"]];
+let V=[["اِسْتَيْقَظَ","يَسْتَيْقِظُ","اِسْتَيْقِظْ","اِسْتِيقَاظٌ","uyg'onmoq"],["صَلَّى","يُصَلِّي","صَلِّ","صَلَاةٌ","namoz o'qimoq"],["اِنْتَظَرَ","يَنْتَظِرُ","اِنْتَظِرْ","اِنْتِظَارٌ","kutmoq"],["أَحْضَرَ","يُحْضِرُ","أَحْضِرْ","إِحْضَارٌ","keltirmoq"],["نَادَى","يُنَادِي","نَادِ","مُنَادَاةٌ / نِدَاءٌ","chaqirmoq"]];
+let Q=[
+["اِخْتَرِ الصَّحِيحَ: اِنْتَظِرْ ثَلَاثَ ............ [دَقَائِقَ – دَقِيقَةً – سَاعَةً]","اِنْتَظِرْ ثَلَاثَ دَقَائِقَ","دقائق"],
+["اِخْتَرِ الصَّحِيحَ: مِنْ أَدَوَاتِ الْمَائِدَةِ ............ [الْقَلَمُ – الْخُبْزُ – الشَّوْكَةُ]","مِنْ أَدَوَاتِ الْمَائِدَةِ الشَّوْكَةُ","شوكة"],
+["اِخْتَرِ الصَّحِيحَ: ذَهَبَ الصَّدِيقَانِ إِلَى الْمَطْعَمِ لِتَنَاوُلِ وَجْبَةِ ............ [الْفُطُورِ – الْغَدَاءِ – الْعَشَاءِ]","وَجْبَةِ الْعَشَاءِ","عشاء"],
+["اِخْتَرِ الصَّحِيحَ: دَفَعَ مَحْمُودٌ ............ [قَائِمَةَ الْأَثَاثِ – قَائِمَةَ الْأَسْمَاءِ – قَائِمَةَ الْحِسَابِ]","دَفَعَ مَحْمُودٌ قَائِمَةَ الْحِسَابِ","حساب"],
+["أَكْمِلْ: ذَهَبَ الصَّدِيقَانِ إِلَى الْمَسْجِدِ لِصَلَاةِ ............","لِصَلَاةِ الْعَصْرِ","عصر"],
+["أَكْمِلْ: فِي آخِرِ الشَّارِعِ مَطْعَمٌ ............","مَطْعَمٌ لِلْأَسْمَاكِ","أسماك"],
+["أَكْمِلْ: يُحْضِرُ الْعَامِلُ الطَّعَامَ وَ............ الصَّدِيقَانِ وَيَشْرَبَانِ الْعَصِيرَ","وَيَأْكُلُ الصَّدِيقَانِ","يأكل"],
+["أَكْمِلْ: أَنَا ............ جِدًّا","أَنَا جَائِعٌ جِدًّا","جائع"],
+["أَكْمِلْ: يَضْحَكُ عَبْدُ الرَّحْمَنِ وَ............ الْعَامِلَ","وَيُنَادِي الْعَامِلَ","ينادي"],
+["مَنْ دَفَعَ الْحِسَابَ؟","مَحْمُودٌ دَفَعَ الْحِسَابَ","محمود"],
+["هَلِ الطَّعَامُ جَيِّدٌ؟","نَعَمْ، الطَّعَامُ جَيِّدٌ","نعم"],
+["أَيْنَ الْمَطْعَمُ؟","فِي آخِرِ الشَّارِعِ","آخر"],
+["مَاذَا أَكَلَ مَحْمُودٌ؟","أَكَلَ سَمَكًا وَجَمْبَرِيًّا وَأَرُزًّا وَسَلَطَةً","سمك"],
+["مَا جَمْعُ مَطْعَمٍ؟","جَمْعُ مَطْعَمٍ مَطَاعِمُ","مطاعم"],
+["مَا ضِدُّ جَوْعَانَ؟","ضِدُّ جَوْعَانَ شَبْعَانُ","شبعان"]];
+let qi=0,score=0,cur=null,playing=false;
+function url(t){t=t.replace(/[·.،,:;!?؟«»()]/g," ");return "https://translate.google.com/translate_tts?ie=UTF-8&total=1&idx=0&client=tw-ob&tl=ar&q="+encodeURIComponent(t)+"&textlen="+t.length}
+function card(ar,uz){return `<div class="card"><div class="ar">${ar}</div>${uz?`<div class="uz">${uz}</div>`:""}<audio controls preload="none" referrerpolicy="no-referrer" src="${url(ar)}"></audio></div>`}
+function playAll(){stopAll();playing=true;let i=0;function n(){if(!playing||i>=T.length)return;cur=new Audio(url(T[i][0]));cur.referrerPolicy="no-referrer";cur.onended=()=>{i++;n()};cur.play()}n()}
+function stopAll(){playing=false;if(cur)cur.pause();document.querySelectorAll("audio").forEach(a=>a.pause())}
+function norm(s){return s.replace(/[\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").trim()}
+function tab(t){let h="";
+if(t=="matn")T.forEach(x=>h+=card(x[0],""));
+if(t=="tarjima")T.forEach(x=>h+=card(x[0],x[1]));
+if(t=="lugat")W.forEach(x=>h+=card(x[0],x[1]));
+if(t=="gram"){
+h=`<div class="card"><h3>اِنْتَظَرَ</h3><p class="ar">اِنْتَظَرْتُ الْحَافِلَةَ. اِنْتَظِرْنِي فِي الْبَيْتِ.</p>
+<h3>نَادَى</h3><p class="ar">نَادَيْتُ مُحَمَّدًا.</p>
+<p class="ar">قَالَ إِنَّ هَؤُلَاءِ ضَيْفِي. أُحِلَّ لَكُمْ صَيْدُ الْبَحْرِ وَطَعَامُهُ.</p></div>`;
+h+=`<div class="card"><table><tr><td><b>O'tgan</b></td><td><b>Hozirgi</b></td><td><b>Buyruq</b></td><td><b>Masdar</b></td><td><b>Ma'nosi</b></td></tr>`+
+V.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join("")+`</table></div>`;
+V.forEach(x=>h+=card(x[0]+" "+x[1]+" "+x[2]+" "+x[3],x[4]));}
+if(t=="savol"){let q=Q[qi];
+h=`<div class="card"><p>Savol ${qi+1} / ${Q.length} ⭐ Ball: ${score}</p>
+<div class="ar">${q[0]}</div>
+<audio controls preload="none" referrerpolicy="no-referrer" src="${url(q[0])}"></audio>
+<p>Javobingiz:</p><input id="ans" placeholder="Arabcha yozing yoki ayting..."><p id="res"></p>
+<button onclick="speak()">🎤 Gapirib javob berish</button>
+<button onclick="check()">Javobni tekshirish</button><br>
+<button class="gray" onclick="res.innerHTML='To\\'g\\'ri javob: <span class=ar>${q[1]}</span>'">To'g'ri javobni ko'rish</button>
+<button class="white" onclick="qi=(qi+1)%Q.length;tab('savol')">Keyingi savol ▶</button></div>`;}
+if(t=="bilet"){let b=[...Q].sort(()=>.5-Math.random()).slice(0,3);
+h=`<div class="card"><h3>🎫 Bilet</h3>`+b.map((q,i)=>`<p>${i+1}. <span class="ar">${q[0]}</span></p>`).join("")+
+`<button onclick="tab('bilet')">Yangi bilet</button> <button onclick="qi=0;score=0;tab('savol')">Savol-javobga o'tish</button></div>`;}
+content.innerHTML=h;scrollTo(0,0)}
+function check(){if(norm(ans.value).includes(norm(Q[qi][2]))){score++;res.innerHTML="✅ To'g'ri! Barakalla";setTimeout(()=>{qi=(qi+1)%Q.length;tab('savol')},1200)}else res.innerHTML="❌ Yana urinib ko'ring"}
+function speak(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Bu telefonda gapirib javob ishlamaydi, yozib javob bering");return}let r=new R();r.lang="ar-EG";r.onresult=e=>ans.value=e.results[0][0].transcript;r.start()}
+tab("matn");
+</script></body></html>
