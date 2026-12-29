@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>10-dars</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#eef3f1}
+header{background:#0b6b4f;color:#fff;padding:18px;text-align:center}
+header h2{margin:0}header p{margin:4px}
+button{padding:11px 14px;margin:4px;border:0;border-radius:10px;background:#0b6b4f;color:#fff;font-size:15px}
+.white{background:#fff;color:#111;box-shadow:0 1px 4px #bbb}.red{background:#c0392b}.gray{background:#666}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.ar{font-size:25px;direction:rtl;text-align:right;line-height:1.9}
+.uz{color:#444;margin:6px 0}audio{width:100%;margin-top:6px}
+#tabs{text-align:center;background:#fff;padding:6px;position:sticky;top:0}
+#top{text-align:center;padding:8px}
+input{width:92%;padding:13px;font-size:20px;border:1px solid #aaa;border-radius:10px;direction:rtl;text-align:right}
+</style></head><body>
+<header><h2>📚 10-dars · الضَّمَائِرُ الْمُنْفَصِلَةُ</h2><p>Alohida olmoshlar · Arab tili darsligi</p></header>
+<div id="top"><button onclick="playAll()">🔊 Barcha matnni tinglash</button>
+<button class="red" onclick="stopAll()">⏹ To'xtatish</button></div>
+<div id="tabs">
+<button onclick="tab('matn')">Dars matni</button><button onclick="tab('tarjima')">Tarjima</button>
+<button onclick="tab('lugat')">Lug'at</button><button onclick="tab('gram')">Grammatika</button>
+<button onclick="tab('savol')">Savol-javob</button><button onclick="tab('bilet')">Bilet</button>
+</div><div id="content"></div>
+<script>
+let T=[
+["أَنَا طَالِبٌ.","Men talabaman."],
+["نَحْنُ طُلَّابٌ.","Biz talabalarmiz."],
+["أَنْتَ طَالِبٌ.","Sen talabasan (erkak)."],
+["أَنْتِ طَالِبَةٌ.","Sen talabasan (ayol)."],
+["أَنْتُمَا طَالِبَانِ.","Siz ikkovingiz talabasizlar."],
+["أَنْتُمْ طُلَّابٌ.","Sizlar talabasizlar (erkaklar)."],
+["أَنْتُنَّ طَالِبَاتٌ.","Sizlar talabasizlar (ayollar)."],
+["هُوَ طَالِبٌ.","U talaba (erkak)."],
+["هِيَ طَالِبَةٌ.","U talaba (ayol)."],
+["هُمَا طَالِبَانِ.","U ikkovi talaba."],
+["هُمْ طُلَّابٌ.","Ular talabalar (erkaklar)."],
+["هُنَّ طَالِبَاتٌ.","Ular talabalar (ayollar)."],
+["أَنَا أَكْتُبُ الدَّرْسَ.","Men darsni yozaman."],
+["نَحْنُ نَكْتُبُ الدَّرْسَ.","Biz darsni yozamiz."],
+["أَنْتَ تَكْتُبُ الدَّرْسَ.","Sen darsni yozasan."],
+["أَنْتِ تَكْتُبِينَ الدَّرْسَ.","Sen (ayol) darsni yozasan."],
+["هُوَ يَكْتُبُ الدَّرْسَ.","U darsni yozadi."],
+["هِيَ تَكْتُبُ الدَّرْسَ.","U (ayol) darsni yozadi."],
+["هُمْ يَكْتُبُونَ الدَّرْسَ.","Ular darsni yozadilar."],
+["هُنَّ يَكْتُبْنَ الدَّرْسَ.","Ular (ayollar) darsni yozadilar."],
+["هُوَ مُدَرِّسٌ، وَهِيَ مُدَرِّسَةٌ.","U o'qituvchi, u ayol o'qituvchi."],
+["نَحْنُ مُسَافِرُونَ.","Biz musofirlermiz."],
+["أَنَا طَالِبٌ فِي الْجَامِعَةِ، تَزَوَّجْتُ بِامْرَأَةٍ مَالِيزِيَّةٍ، وَلِي أَخَوَانِ سَمِيرٌ وَخَالِدٌ، وَأُخْتَانِ هَالَةُ وَسُمَيَّةُ، هِيَ أُسْرَةٌ كَبِيرَةٌ، وَالْحَمْدُ لِلَّهِ.","Men universitet talabasi, malayziyalik ayolga uylandim, ikki akam Samir va Xolid, ikki singlim Hola va Sumayya bor, katta oila, alhamdulillah."]];
+let W=[["ضَمِيرٌ","olmosh (ضَمَائِرُ)"],["مُنْفَصِلٌ","alohida"],["أَنَا","men"],["نَحْنُ","biz"],["أَنْتَ","sen (erkak)"],["أَنْتِ","sen (ayol)"],["أَنْتُمَا","siz ikkovingiz"],["أَنْتُمْ","sizlar (erkaklar)"],["أَنْتُنَّ","sizlar (ayollar)"],["هُوَ","u (erkak)"],["هِيَ","u (ayol)"],["هُمَا","u ikkovi"],["هُمْ","ular (erkaklar)"],["هُنَّ","ular (ayollar)"],["مُتَكَلِّمٌ","so'zlovchi"],["مُخَاطَبٌ","tinglovchi"],["غَائِبٌ","yo'q shaxs"],["مُدَرِّسٌ","o'qituvchi"],["سَعِيدٌ","baxtli"],["مِصْرِيَّةٌ","misrlik ayol"],["مُسَافِرٌ","musofir"],["جَامِعَةٌ","universitet"],["أُسْرَةٌ","oila"],["عَمَّةٌ","amma"],["عَمٌّ","amaki"]];
+let Q=[
+["أَكْمِلْ بِضَمِيرٍ: ............ مُدَرِّسٌ","هُوَ مُدَرِّسٌ","هو"],
+["أَكْمِلْ بِضَمِيرٍ: ............ مُدَرِّسَةٌ","هِيَ مُدَرِّسَةٌ","هي"],
+["أَكْمِلْ: يَلْعَبُ الطِّفْلُ وَ............ سَعِيدٌ","هُوَ سَعِيدٌ","هو"],
+["هَلْ زَوْجَتُكَ مَغْرِبِيَّةٌ؟ لَا، ............ مِصْرِيَّةٌ","هِيَ مِصْرِيَّةٌ","هي"],
+["أَكْمِلْ: ............ تَشْرَبِينَ","أَنْتِ تَشْرَبِينَ","أنت"],
+["هَلْ هِنْدُ وَأُمْنِيَةُ أُسْتَاذَتَانِ؟ لَا، ............ طَالِبَتَانِ","هُمَا طَالِبَتَانِ","هما"],
+["هَلِ الْمُسَافِرَاتُ فِي الْمَطَارِ؟ لَا، ............ فِي الطَّائِرَةِ","هُنَّ فِي الطَّائِرَةِ","هن"],
+["هَلْ أَنْتُمْ تَأْكُلُونَ؟ لَا، ............ نَغْسِلُ أَيْدِينَا","نَحْنُ نَغْسِلُ أَيْدِينَا","نحن"],
+["أَكْمِلْ: أَنَا طَالِبٌ، وَأَنْتَ ............","أَنْتَ طَالِبٌ","طالب"],
+["أَكْمِلْ: أَنَا هِنْدِيٌّ، وَ............ مِصْرِيٌّ","هُوَ مِصْرِيٌّ","هو"],
+["أَكْمِلْ: نَحْنُ مِصْرِيُّونَ وَ............ فَرَنْسِيُّونَ","هُمْ فَرَنْسِيُّونَ","هم"],
+["أَكْمِلْ: نَحْنُ طَالِبَتَانِ وَ............ طَالِبَتَانِ","هُمَا طَالِبَتَانِ","هما"],
+["ضَعْ ضَمِيرًا: ............ أَكْتُبُ الدَّرْسَ","أَنَا أَكْتُبُ الدَّرْسَ","أنا"],
+["ضَعْ ضَمِيرًا: ............ نَكْتُبُ الدَّرْسَ","نَحْنُ نَكْتُبُ الدَّرْسَ","نحن"],
+["ضَعْ ضَمِيرًا: ............ تَكْتُبِينَ الدَّرْسَ","أَنْتِ تَكْتُبِينَ الدَّرْسَ","أنت"],
+["ضَعْ ضَمِيرًا: ............ يَكْتُبُونَ الدَّرْسَ","هُمْ يَكْتُبُونَ الدَّرْسَ","هم"],
+["ضَعْ ضَمِيرًا: ............ يَكْتُبْنَ الدَّرْسَ","هُنَّ يَكْتُبْنَ الدَّرْسَ","هن"]];
+let qi=0,score=0,cur=null,playing=false;
+function url(t){t=t.replace(/[·.،,:;!?؟«»()]/g," ");return "https://translate.google.com/translate_tts?ie=UTF-8&total=1&idx=0&client=tw-ob&tl=ar&q="+encodeURIComponent(t)+"&textlen="+t.length}
+function card(ar,uz){return `<div class="card"><div class="ar">${ar}</div>${uz?`<div class="uz">${uz}</div>`:""}<audio controls preload="none" referrerpolicy="no-referrer" src="${url(ar)}"></audio></div>`}
+function playAll(){stopAll();playing=true;let i=0;function n(){if(!playing||i>=T.length)return;cur=new Audio(url(T[i][0]));cur.referrerPolicy="no-referrer";cur.onended=()=>{i++;n()};cur.play()}n()}
+function stopAll(){playing=false;if(cur)cur.pause();document.querySelectorAll("audio").forEach(a=>a.pause())}
+function norm(s){return s.replace(/[\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").trim()}
+function tab(t){let h="";
+if(t=="matn")T.forEach(x=>h+=card(x[0],""));
+if(t=="tarjima")T.forEach(x=>h+=card(x[0],x[1]));
+if(t=="lugat")W.forEach(x=>h+=card(x[0],x[1]));
+if(t=="gram"){
+h=`<div class="card"><h3>الْمُتَكَلِّمُ</h3><p class="ar">أَنَا طَالِبٌ، نَحْنُ طُلَّابٌ</p>
+<h3>الْمُخَاطَبُ</h3><p class="ar">أَنْتَ، أَنْتِ، أَنْتُمَا، أَنْتُمْ، أَنْتُنَّ</p>
+<h3>الْغَائِبُ</h3><p class="ar">هُوَ، هِيَ، هُمَا، هُمْ، هُنَّ</p></div>`;
+T.forEach(x=>h+=card(x[0],x[1]));}
+if(t=="savol"){let q=Q[qi];
+h=`<div class="card"><p>Savol ${qi+1} / ${Q.length} ⭐ Ball: ${score}</p>
+<div class="ar">${q[0]}</div>
+<audio controls preload="none" referrerpolicy="no-referrer" src="${url(q[0])}"></audio>
+<p>Javobingiz:</p><input id="ans" placeholder="Arabcha yozing yoki ayting..."><p id="res"></p>
+<button onclick="speak()">🎤 Gapirib javob berish</button>
+<button onclick="check()">Javobni tekshirish</button><br>
+<button class="gray" onclick="res.innerHTML='To\\'g\\'ri javob: <span class=ar>${q[1]}</span>'">To'g'ri javobni ko'rish</button>
+<button class="white" onclick="qi=(qi+1)%Q.length;tab('savol')">Keyingi savol ▶</button></div>`;}
+if(t=="bilet"){let b=[...Q].sort(()=>.5-Math.random()).slice(0,3);
+h=`<div class="card"><h3>🎫 Bilet</h3>`+b.map((q,i)=>`<p>${i+1}. <span class="ar">${q[0]}</span></p>`).join("")+
+`<button onclick="tab('bilet')">Yangi bilet</button> <button onclick="qi=0;score=0;tab('savol')">Savol-javobga o'tish</button></div>`;}
+content.innerHTML=h;scrollTo(0,0)}
+function check(){if(norm(ans.value).includes(norm(Q[qi][2]))){score++;res.innerHTML="✅ To'g'ri! Barakalla";setTimeout(()=>{qi=(qi+1)%Q.length;tab('savol')},1200)}else res.innerHTML="❌ Yana urinib ko'ring"}
+function speak(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Bu telefonda gapirib javob ishlamaydi, yozib javob bering");return}let r=new R();r.lang="ar-EG";r.onresult=e=>ans.value=e.results[0][0].transcript;r.start()}
+tab("matn");
+</script></body></html>
