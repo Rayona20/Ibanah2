@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>11-dars</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#eef3f1}
+header{background:#0b6b4f;color:#fff;padding:18px;text-align:center}
+header h2{margin:0}header p{margin:4px}
+button{padding:11px 14px;margin:4px;border:0;border-radius:10px;background:#0b6b4f;color:#fff;font-size:15px}
+.white{background:#fff;color:#111;box-shadow:0 1px 4px #bbb}.red{background:#c0392b}.gray{background:#666}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.ar{font-size:25px;direction:rtl;text-align:right;line-height:1.9}
+.uz{color:#444;margin:6px 0}audio{width:100%;margin-top:6px}
+#tabs{text-align:center;background:#fff;padding:6px;position:sticky;top:0}
+#top{text-align:center;padding:8px}
+input{width:92%;padding:13px;font-size:20px;border:1px solid #aaa;border-radius:10px;direction:rtl;text-align:right}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #ddd;padding:8px;font-size:18px}
+</style></head><body>
+<header><h2>📚 11-dars · فِي إِدَارَةِ الْجَوَازَاتِ</h2><p>Pasport idorasida · Arab tili darsligi</p></header>
+<div id="top"><button onclick="playAll()">🔊 Barcha matnni tinglash</button>
+<button class="red" onclick="stopAll()">⏹ To'xtatish</button></div>
+<div id="tabs">
+<button onclick="tab('matn')">Dars matni</button><button onclick="tab('tarjima')">Tarjima</button>
+<button onclick="tab('lugat')">Lug'at</button><button onclick="tab('gram')">Grammatika</button>
+<button onclick="tab('savol')">Savol-javob</button><button onclick="tab('bilet')">Bilet</button>
+</div><div id="content"></div>
+<script>
+let T=[
+["بَعْدَ شَهْرٍ ذَهَبَ مَحْمُودٌ مَعَ صَدِيقِهِ عَبْدِ الرَّحْمَنِ إِلَى إِدَارَةِ الْجَوَازَاتِ.","Bir oydan keyin Mahmud do'sti Abdurahmon bilan pasport idorasiga bordi."],
+["عَبْدُ الرَّحْمَنِ: هَذِهِ إِدَارَةُ الْجَوَازَاتِ.","Abdurahmon: Bu pasport idorasi."],
+["مَحْمُودٌ: مَاذَا أَفْعَلُ؟","Mahmud: Nima qilaman?"],
+["عَبْدُ الرَّحْمَنِ: قِفْ فِي هَذَا الصَّفِّ، وَخُذْ وَرَقَةً مِنَ الْمُوَظَّفِ.","Abdurahmon: Shu navbatda tur, xodimdan qog'oz ol."],
+["بَعْدَ قَلِيلٍ أَخَذَ مَحْمُودٌ وَرَقَتَيْنِ مِنَ الْمُوَظَّفِ.","Biroz keyin Mahmud xodimdan ikki qog'oz oldi."],
+["مَحْمُودٌ: هَلْ أَمْلَأُ الْوَرَقَتَيْنِ؟","Mahmud: Ikki qog'ozni to'ldiramanmi?"],
+["عَبْدُ الرَّحْمَنِ: نَعَمْ، ثُمَّ اذْهَبْ إِلَى الْمُوَظَّفِ.","Abdurahmon: Ha, keyin xodimga bor."],
+["مَلَأَ مَحْمُودٌ الْوَرَقَتَيْنِ، وَذَهَبَ إِلَى الشُّبَّاكِ.","Mahmud ikki qog'ozni to'ldirdi, oynachaga bordi."],
+["مُوَظَّفُ الْجَوَازَاتِ: هَاتِ الْأَوْرَاقَ.","Pasport xodimi: Qog'ozlarni bering."],
+["يَنْظُرُ الْمُوَظَّفُ فِي الْأَوْرَاقِ وَيَقُولُ: مِنْ فَضْلِكَ وَقِّعْ هُنَا، وَاكْتُبِ التَّارِيخَ.","Xodim qog'ozlarga qarab: iltimos shu yerga imzo qo'ying, sanani yozing, dedi."],
+["مَحْمُودٌ: حَسَنًا.","Mahmud: Yaxshi."],
+["مُوَظَّفُ الْجَوَازَاتِ: الْآنَ خُذِ الْجَوَازَ، وَارْجِعْ بَعْدَ أُسْبُوعٍ، وَسَتَأْخُذُ الْإِقَامَةَ.","Xodim: Endi pasportni oling, bir haftadan keyin qayting, iqomani olasiz."],
+["مَحْمُودٌ: شُكْرًا لَكَ.","Mahmud: Rahmat sizga."],
+["عَبْدُ الرَّحْمَنِ: الْحَمْدُ لِلَّهِ، هَذَا شَيْءٌ طَيِّبٌ، انْتَهَيْتَ فِي وَقْتٍ قَصِيرٍ.","Abdurahmon: Alhamdulillah, yaxshi bo'ldi, qisqa vaqtda tugatding."],
+["مَحْمُودٌ: لَكِنْ، سَأَرْجِعُ بَعْدَ أُسْبُوعٍ.","Mahmud: Lekin bir haftadan keyin qaytaman."],
+["عَبْدُ الرَّحْمَنِ: نَعَمْ، سَتَرْجِعُ وَتَدْفَعُ الرُّسُومَ وَتَأْخُذُ الْإِقَامَةَ إِنْ شَاءَ اللَّهُ.","Abdurahmon: Ha, qaytib to'lovni to'laysan va iqomani olasan, inshaalloh."],
+["مَحْمُودٌ: حَسَنًا، عَرَفْتُ الطَّرِيقَ، سَأَرْجِعُ وَحْدِي، جَزَاكَ اللَّهُ خَيْرًا.","Mahmud: Yaxshi, yo'lni bildim, yolg'iz qaytaman, Alloh yaxshilik bersin."],
+["عَبْدُ الرَّحْمَنِ: الْآنَ، نَذْهَبُ إِلَى دُكَّانٍ قَرِيبٍ وَنَشْتَرِي لَنَا زُجَاجَتَيْنِ لِلْمِيَاهِ الْغَازِيَّةِ وَالْمَعْدِنِيَّةِ مِنْ مَالِكَ.","Abdurahmon: Endi yaqin do'konga borib, pulingdan gazli va mineral suvdan ikki shisha olamiz."],
+["مَحْمُودٌ وَعَبْدُ الرَّحْمَنِ يَضْحَكَانِ ثُمَّ يَخْرُجَانِ.","Mahmud va Abdurahmon kulishadi, keyin chiqishadi."]];
+let W=[["إِدَارَةٌ","idora (إِدَارَاتٌ)"],["جَوَازٌ","pasport (أَجْوِزَةٌ)"],["شَيْءٌ","narsa (أَشْيَاءُ)"],["تَارِيخٌ","sana (تَوَارِيخُ)"],["شُبَّاكٌ","oynacha (شَبَابِيكُ)"],["وَرَقَةٌ","qog'oz (أَوْرَاقٌ)"],["صَفٌّ","navbat, qator"],["إِقَامَةٌ","iqoma"],["رُسُومٌ","to'lov"],["زُجَاجَةٌ","shisha"],["مِيَاهٌ غَازِيَّةٌ","gazli suv"],["مَعْدِنِيَّةٌ","mineral"],["قَصِيرٌ","qisqa"],["صَدِيقٌ","do'st, ziddi عَدُوٌّ"],["اِشْتَرَى","sotib oldi, ziddi بَاعَ"],["أَخَذَ","oldi, ziddi أَعْطَى"],["ذَهَبَ","bordi, ziddi رَجَعَ"]];
+let V=[["جَاءَ","يَجِيءُ","جِئْ","مَجِيءٌ","kelmoq"],["وَقَّعَ","يُوَقِّعُ","وَقِّعْ","تَوْقِيعٌ","imzo qo'ymoq"],["اِنْتَهَى","يَنْتَهِي","اِنْتَهِ","اِنْتِهَاءٌ","tugamoq"],["رَجَعَ","يَرْجِعُ","اِرْجِعْ","رُجُوعٌ","qaytmoq"],["ضَحِكَ","يَضْحَكُ","اِضْحَكْ","ضِحْكٌ","kulmoq"],["وَقَفَ","يَقِفُ","قِفْ","وُقُوفٌ","turmoq"]];
+let Q=[
+["أَكْمِلْ: مَلَأَ مَحْمُودٌ ............","مَلَأَ مَحْمُودٌ الْوَرَقَتَيْنِ","ورقتين"],
+["أَكْمِلْ: مِنْ فَضْلِكَ ............ هُنَا","مِنْ فَضْلِكَ وَقِّعْ هُنَا","وقع"],
+["أَكْمِلْ: سَأَرْجِعُ ............، جَزَاكَ اللَّهُ خَيْرًا","سَأَرْجِعُ وَحْدِي","وحدي"],
+["أَكْمِلْ: سَتَرْجِعُ وَتَدْفَعُ ............ وَتَأْخُذُ ............","تَدْفَعُ الرُّسُومَ وَتَأْخُذُ الْإِقَامَةَ","رسوم"],
+["ضَعْ كَلِمَةً: ............ السَّفَرِ فِي الْحَقِيبَةِ","جَوَازُ السَّفَرِ فِي الْحَقِيبَةِ","جواز"],
+["ضَعْ كَلِمَةً: فَتَحَ مُحَمَّدٌ ............ الْغُرْفَةِ","فَتَحَ مُحَمَّدٌ شُبَّاكَ الْغُرْفَةِ","شباك"],
+["ضَعْ كَلِمَةً: أُرِيدُ ............ فِي مِصْرَ","أُرِيدُ الْإِقَامَةَ فِي مِصْرَ","إقامة"],
+["ضَعْ كَلِمَةً: ............ الْأَوْرَاقَ","وَقَّعْتُ الْأَوْرَاقَ","وقعت"],
+["ضَعْ كَلِمَةً: كَتَبَ الْأُسْتَاذُ ............ الْيَوْمَ عَلَى السَّبُّورَةِ","كَتَبَ الْأُسْتَاذُ تَارِيخَ الْيَوْمَ","تاريخ"],
+["لِمَاذَا ذَهَبَ مَحْمُودٌ إِلَى إِدَارَةِ الْجَوَازَاتِ؟","ذَهَبَ لِيَأْخُذَ الْإِقَامَةَ","إقامة"],
+["مَاذَا فَعَلَ الْمُوَظَّفُ مَعَ مَحْمُودٍ؟","أَخَذَ الْأَوْرَاقَ وَقَالَ لَهُ وَقِّعْ هُنَا","وقع"],
+["مَتَى سَيَرْجِعُ مَحْمُودٌ إِلَى إِدَارَةِ الْجَوَازَاتِ؟ وَلِمَاذَا؟","سَيَرْجِعُ بَعْدَ أُسْبُوعٍ لِيَأْخُذَ الْإِقَامَةَ","أسبوع"],
+["مَا جَمْعُ جَوَازٍ؟","جَمْعُ جَوَازٍ أَجْوِزَةٌ","أجوزة"],
+["مَا ضِدُّ صَدِيقٍ؟","ضِدُّ صَدِيقٍ عَدُوٌّ","عدو"],
+["مَا ضِدُّ اِشْتَرَى؟","ضِدُّ اِشْتَرَى بَاعَ","باع"]];
+let qi=0,score=0,cur=null,playing=false;
+function url(t){t=t.replace(/[·.،,:;!?؟«»()]/g," ");return "https://translate.google.com/translate_tts?ie=UTF-8&total=1&idx=0&client=tw-ob&tl=ar&q="+encodeURIComponent(t)+"&textlen="+t.length}
+function card(ar,uz){return `<div class="card"><div class="ar">${ar}</div>${uz?`<div class="uz">${uz}</div>`:""}<audio controls preload="none" referrerpolicy="no-referrer" src="${url(ar)}"></audio></div>`}
+function playAll(){stopAll();playing=true;let i=0;function n(){if(!playing||i>=T.length)return;cur=new Audio(url(T[i][0]));cur.referrerPolicy="no-referrer";cur.onended=()=>{i++;n()};cur.play()}n()}
+function stopAll(){playing=false;if(cur)cur.pause();document.querySelectorAll("audio").forEach(a=>a.pause())}
+function norm(s){return s.replace(/[\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").trim()}
+function tab(t){let h="";
+if(t=="matn")T.forEach(x=>h+=card(x[0],""));
+if(t=="tarjima")T.forEach(x=>h+=card(x[0],x[1]));
+if(t=="lugat")W.forEach(x=>h+=card(x[0],x[1]));
+if(t=="gram"){
+h=`<div class="card"><h3>الْإِضَافَةُ = مُضَافٌ + مُضَافٌ إِلَيْهِ</h3>
+<p class="ar">هَذِهِ إِدَارَةُ الْجَوَازَاتِ. اِقْرَأْ كِتَابَ اللَّهِ. هَذَا دَرْسُ الْقِرَاءَةِ. نَحْنُ فِي مَدِينَةِ الرَّسُولِ. خُذْ كِتَابِي. هَذَا كِتَابُكَ.</p>
+<p>Birinchi so'z مُضَاف, ikkinchisi مُضَاف إِلَيْهِ (kasra bilan)</p>
+<h3>جَاءَ</h3><p class="ar">جَاءَ عَامِلُ الْمَطْعَمِ بِالطَّعَامِ. جَاءَنِي ضَيْفٌ مِنْ بَلَدِي.</p>
+<h3>اِنْتَهَى</h3><p class="ar">اِنْتَهَى وَقْتُ الدَّرْسِ. اِنْتَهَى الطَّالِبُ مِنَ الْكِتَابَةِ.</p></div>`;
+h+=`<div class="card"><table><tr><td><b>O'tgan</b></td><td><b>Hozirgi</b></td><td><b>Buyruq</b></td><td><b>Masdar</b></td><td><b>Ma'nosi</b></td></tr>`+
+V.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join("")+`</table></div>`;
+V.forEach(x=>h+=card(x[0]+" "+x[1]+" "+x[2]+" "+x[3],x[4]));}
+if(t=="savol"){let q=Q[qi];
+h=`<div class="card"><p>Savol ${qi+1} / ${Q.length} ⭐ Ball: ${score}</p>
+<div class="ar">${q[0]}</div>
+<audio controls preload="none" referrerpolicy="no-referrer" src="${url(q[0])}"></audio>
+<p>Javobingiz:</p><input id="ans" placeholder="Arabcha yozing yoki ayting..."><p id="res"></p>
+<button onclick="speak()">🎤 Gapirib javob berish</button>
+<button onclick="check()">Javobni tekshirish</button><br>
+<button class="gray" onclick="res.innerHTML='To\\'g\\'ri javob: <span class=ar>${q[1]}</span>'">To'g'ri javobni ko'rish</button>
+<button class="white" onclick="qi=(qi+1)%Q.length;tab('savol')">Keyingi savol ▶</button></div>`;}
+if(t=="bilet"){let b=[...Q].sort(()=>.5-Math.random()).slice(0,3);
+h=`<div class="card"><h3>🎫 Bilet</h3>`+b.map((q,i)=>`<p>${i+1}. <span class="ar">${q[0]}</span></p>`).join("")+
+`<button onclick="tab('bilet')">Yangi bilet</button> <button onclick="qi=0;score=0;tab('savol')">Savol-javobga o'tish</button></div>`;}
+content.innerHTML=h;scrollTo(0,0)}
+function check(){if(norm(ans.value).includes(norm(Q[qi][2]))){score++;res.innerHTML="✅ To'g'ri! Barakalla";setTimeout(()=>{qi=(qi+1)%Q.length;tab('savol')},1200)}else res.innerHTML="❌ Yana urinib ko'ring"}
+function speak(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Bu telefonda gapirib javob ishlamaydi, yozib javob bering");return}let r=new R();r.lang="ar-EG";r.onresult=e=>ans.value=e.results[0][0].transcript;r.start()}
+tab("matn");
+</script></body></html>
