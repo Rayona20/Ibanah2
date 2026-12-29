@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>7-dars</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#eef3f1}
+header{background:#0b6b4f;color:#fff;padding:18px;text-align:center}
+header h2{margin:0}header p{margin:4px}
+button{padding:11px 14px;margin:4px;border:0;border-radius:10px;background:#0b6b4f;color:#fff;font-size:15px}
+.white{background:#fff;color:#111;box-shadow:0 1px 4px #bbb}.red{background:#c0392b}.gray{background:#666}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.ar{font-size:25px;direction:rtl;text-align:right;line-height:1.9}
+.uz{color:#444;margin:6px 0}audio{width:100%;margin-top:6px}
+#tabs{text-align:center;background:#fff;padding:6px;position:sticky;top:0}
+#top{text-align:center;padding:8px}
+input{width:92%;padding:13px;font-size:20px;border:1px solid #aaa;border-radius:10px;direction:rtl;text-align:right}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #ddd;padding:8px;font-size:18px}
+</style></head><body>
+<header><h2>📚 7-dars · مَحْمُودٌ فِي الْمَرْكَزِ</h2><p>Mahmud markazda · Arab tili darsligi</p></header>
+<div id="top"><button onclick="playAll()">🔊 Barcha matnni tinglash</button>
+<button class="red" onclick="stopAll()">⏹ To'xtatish</button></div>
+<div id="tabs">
+<button onclick="tab('matn')">Dars matni</button><button onclick="tab('tarjima')">Tarjima</button>
+<button onclick="tab('lugat')">Lug'at</button><button onclick="tab('gram')">Grammatika</button>
+<button onclick="tab('savol')">Savol-javob</button><button onclick="tab('bilet')">Bilet</button>
+</div><div id="content"></div>
+<script>
+let T=[
+["فِي الصَّبَاحِ اِسْتَيْقَظَ مَحْمُودٌ مُبَكِّرًا، وَغَيَّرَ مَلَابِسَهُ، وَصَلَّى الْفَجْرَ مَعَ عَبْدِ الرَّحْمَنِ فِي الْمَسْجِدِ.","Ertalab Mahmud erta uyg'ondi, kiyimlarini almashtirdi, Abdurahmon bilan masjidda bomdod o'qidi."],
+["وَبَعْدَ الصَّلَاةِ قَرَأَ الْقُرْآنَ، وَأَكَلَ مَعَ صَدِيقِهِ طَعَامًا خَفِيفًا، وَشَرِبَ الشَّايَ.","Namozdan keyin Qur'on o'qidi, do'sti bilan yengil ovqat yedi, choy ichdi."],
+["ثُمَّ تَرَكَ الصَّدِيقَانِ الشَّقَّةَ وَذَهَبَا إِلَى الْمَرْكَزِ.","Keyin ikki do'st kvartiradan chiqib markazga ketdi."],
+["مَحْمُودٌ: هَلِ الْمَرْكَزُ بَعِيدٌ؟","Mahmud: Markaz uzoqmi?"],
+["عَبْدُ الرَّحْمَنِ: لَا، قَرِيبٌ، هُوَ أَمَامَنَا هُنَاكَ.","Abdurahmon: Yo'q, yaqin, u oldimizda, ana u yerda."],
+["مَحْمُودٌ: وَمَا اسْمُهُ؟","Mahmud: Nomi nima?"],
+["عَبْدُ الرَّحْمَنِ: مَرْكَزُ الْإِبَانَةِ لِتَعْلِيمِ الْعَرَبِيَّةِ لِغَيْرِ النَّاطِقِينَ بِهَا.","Abdurahmon: Arab tilini ona tili bo'lmaganlarga o'rgatish Ibana markazi."],
+["دَخَلَ الصَّدِيقَانِ الْمَرْكَزَ.","Ikki do'st markazga kirdi."],
+["مَحْمُودٌ: مَرْكَزٌ كَبِيرٌ، كَمْ طَابِقًا فِيهِ؟","Mahmud: Katta markaz ekan, nechta qavat bor?"],
+["عَبْدُ الرَّحْمَنِ: فِيهِ أَرْبَعَةُ طَوَابِقَ، وَعَدَدُ الطُّلَّابِ فِيهِ أَكْثَرُ مِنْ مِائَةِ طَالِبٍ.","Abdurahmon: To'rt qavat bor, talabalar soni yuzdan ko'p."],
+["مَحْمُودٌ: وَمَا أَوْقَاتُ الدِّرَاسَةِ؟","Mahmud: O'qish vaqtlari qanday?"],
+["عَبْدُ الرَّحْمَنِ: الدِّرَاسَةُ أَرْبَعَةُ أَيَّامٍ فِي الْأُسْبُوعِ، مِنَ السَّبْتِ إِلَى الثُّلَاثَاءِ، مِنْ السَّاعَةِ التَّاسِعَةِ صَبَاحًا إِلَى السَّاعَةِ الثَّانِيَةِ ظُهْرًا.","Abdurahmon: O'qish haftada to'rt kun, shanbadan seshanbagacha, ertalab to'qqizdan peshin ikkigacha."],
+["مَحْمُودٌ: وَفِي أَيِّ طَابِقٍ فَصْلُكَ؟","Mahmud: Sinfing qaysi qavatda?"],
+["عَبْدُ الرَّحْمَنِ: فِي الطَّابِقِ الثَّانِي، وَهُؤُلَاءِ زُمَلَائِي، سَلِّمْ عَلَيْهِمْ، هَذَا خَالِدٌ، وَهَذَا إِسْمَاعِيلُ، وَهَذَا حَمْزَةُ وَهُمْ مِنْ فَرَنْسَا، وَهَذَا شَامِلٌ مِنْ رُوسِيَا، وَهَذَا عَبْدُ اللَّهِ مِنْ أَمْرِيكَا.","Abdurahmon: Ikkinchi qavatda, bular sinfdoshlarim, salom ber: bu Xolid, Ismoil, Hamza, ular Fransiyadan, bu Shamil Rossiyadan, Abdulloh Amerikadan."],
+["يُسَلِّمُ مَحْمُودٌ عَلَى الطُّلَّابِ، وَهُمْ يُسَلِّمُونَ عَلَيْهِ، وَيَقُولُونَ: مَرْحَبًا بِكَ، أَهْلًا وَسَهْلًا.","Mahmud talabalarga salom beradi, ular ham salom berib: xush kelibsiz, deyishadi."],
+["عَبْدُ الرَّحْمَنِ: الْآنَ نَذْهَبُ إِلَى الْإِدَارَةِ لِنُسَجِّلَ اسْمَكَ، هَذَا مُوَظَّفُ شُؤُونِ الطُّلَّابِ، وَهُوَ أَخٌ أَمْرِيكِيٌّ.","Abdurahmon: Endi ismingni yozdirish uchun idoraga boramiz, bu talabalar ishlari xodimi, amerikalik birodar."],
+["عَبْدُ الرَّحْمَنِ: أَخِي، هَذَا أَخٌ جَدِيدٌ سَيَدْرُسُ فِي الْمَرْكَزِ إِنْ شَاءَ اللَّهُ.","Abdurahmon: Birodar, bu yangi birodar, inshaalloh markazda o'qiydi."],
+["الْمُوَظَّفُ: أَهْلًا وَسَهْلًا بِكَ، اِمْلَأْ طَلَبَ الِالْتِحَاقِ، وَبَعْدَ ذَلِكَ أُعْطِيكَ امْتِحَانًا لِأَعْرِفَ الْمُسْتَوَى الَّذِي سَتَدْخُلُ فِيهِ، ثُمَّ صَوِّرْ لِي جَوَازَ السَّفَرِ.","Xodim: Xush kelibsiz, qabul arizasini to'ldiring, keyin qaysi darajaga kirishingizni bilish uchun imtihon beraman, pasportingizdan nusxa oling."],
+["مَلَأَ مَحْمُودٌ طَلَبَ الِالْتِحَاقِ.","Mahmud qabul arizasini to'ldirdi."],
+["عَبْدُ الرَّحْمَنِ: مَتَى يَدْرُسُ؟","Abdurahmon: Qachon o'qiydi?"],
+["الْمُوَظَّفُ: بَعْدَ الِامْتِحَانِ نَرَى مَا الْأَفْضَلُ لَهُ إِنْ شَاءَ اللَّهُ.","Xodim: Imtihondan keyin unga qaysi yaxshi ekanini ko'ramiz, inshaalloh."],
+["عَبْدُ الرَّحْمَنِ: بَارَكَ اللَّهُ فِيكَ أَخِي.","Abdurahmon: Alloh baraka bersin, birodar."]];
+let W=[["مَرْكَزٌ","markaz"],["إِبَانَةٌ","Ibana"],["تَعْلِيمٌ","o'rgatish"],["نَاطِقِينَ","so'zlashuvchilar"],["مَلْبَسٌ","kiyim (مَلَابِسُ)"],["شَأْنٌ","ish (شُؤُونٌ)"],["زَمِيلٌ","sinfdosh (زُمَلَاءُ)"],["مِئَةٌ","yuz (مِئَاتٌ)"],["طَلَبٌ","ariza (طَلَبَاتٌ)"],["اِمْتِحَانٌ","imtihon (اِمْتِحَانَاتٌ)"],["طَابِقٌ","qavat (طَوَابِقُ)"],["وَقْتٌ","vaqt (أَوْقَاتٌ)"],["أَقَلُّ","kamroq, ziddi أَكْثَرُ"],["أَمَامَ","oldida, ziddi خَلْفَ"],["صَبَاحٌ","ertalab, ziddi الْمَسَاءُ"],["خَالٍ","bo'sh, ziddi مَمْلُوءٌ"],["مُبَكِّرًا","erta"],["خَفِيفٌ","yengil"],["بَعِيدٌ","uzoq"],["قَرِيبٌ","yaqin"],["إِدَارَةٌ","idora"],["مُسْتَوَى","daraja"],["اِلْتِحَاقٌ","qo'shilish, qabul"],["أَفْضَلُ","yaxshiroq"],["صِرَافَةٌ","pul almashtirish joyi"]];
+let V=[["سَمِعَ","يَسْمَعُ","اِسْمَعْ","سَمْعٌ","eshitmoq"],["تَرَكَ","يَتْرُكُ","اُتْرُكْ","تَرْكٌ","tashlamoq, chiqmoq"],["لَبِسَ","يَلْبَسُ","اِلْبَسْ","لُبْسٌ","kiymoq"],["غَيَّرَ","يُغَيِّرُ","غَيِّرْ","تَغْيِيرٌ","almashtirmoq"],["نَظَرَ","يَنْظُرُ","اُنْظُرْ","نَظَرٌ","qaramoq"],["اِسْتَيْقَظَ","يَسْتَيْقِظُ","اِسْتَيْقِظْ","اِسْتِيقَاظٌ","uyg'onmoq"],["مَلَأَ","يَمْلَأُ","اِمْلَأْ","مَلْءٌ","to'ldirmoq"]];
+let Q=[
+["مَتَى اِسْتَيْقَظَ مَحْمُودٌ؟","اِسْتَيْقَظَ مَحْمُودٌ فِي الصَّبَاحِ مُبَكِّرًا","صباح"],
+["مَاذَا فَعَلَ مَحْمُودٌ بَعْدَ الصَّلَاةِ؟","قَرَأَ الْقُرْآنَ وَأَكَلَ طَعَامًا خَفِيفًا وَشَرِبَ الشَّايَ","قرآن"],
+["مَا اسْمُ الْمَرْكَزِ؟","مَرْكَزُ الْإِبَانَةِ","إبانة"],
+["كَمْ طَابِقًا فِي الْمَرْكَزِ؟","فِي الْمَرْكَزِ أَرْبَعَةُ طَوَابِقَ","أربعة"],
+["كَمْ عَدَدُ الطُّلَّابِ فِي الْمَرْكَزِ؟","أَكْثَرُ مِنْ مِائَةِ طَالِبٍ","مائة"],
+["مَا أَوْقَاتُ الدِّرَاسَةِ؟","مِنَ السَّبْتِ إِلَى الثُّلَاثَاءِ، مِنَ التَّاسِعَةِ إِلَى الثَّانِيَةِ","سبت"],
+["فِي أَيِّ طَابِقٍ فَصْلُ عَبْدِ الرَّحْمَنِ؟","فَصْلُهُ فِي الطَّابِقِ الثَّانِي","ثاني"],
+["مِنْ أَيْنَ شَامِلٌ؟","شَامِلٌ مِنْ رُوسِيَا","روسيا"],
+["مِنْ أَيْنَ عَبْدُ اللَّهِ؟","عَبْدُ اللَّهِ مِنْ أَمْرِيكَا","أمريكا"],
+["مَاذَا مَلَأَ مَحْمُودٌ؟","مَلَأَ طَلَبَ الِالْتِحَاقِ","طلب"],
+["لِمَاذَا الِامْتِحَانُ؟","لِيَعْرِفَ الْمُوَظَّفُ الْمُسْتَوَى الَّذِي سَيَدْخُلُ فِيهِ","مستوى"],
+["مَا جَمْعُ طَابِقٍ؟","جَمْعُ طَابِقٍ طَوَابِقُ","طوابق"],
+["مَا ضِدُّ أَقَلَّ؟","ضِدُّ أَقَلَّ أَكْثَرُ","أكثر"],
+["مَا ضِدُّ أَمَامَ؟","ضِدُّ أَمَامَ خَلْفَ","خلف"]];
+let qi=0,score=0,cur=null,playing=false;
+function url(t){t=t.replace(/[·.،,:;!?؟«»()]/g," ");return "https://translate.google.com/translate_tts?ie=UTF-8&total=1&idx=0&client=tw-ob&tl=ar&q="+encodeURIComponent(t)+"&textlen="+t.length}
+function card(ar,uz){return `<div class="card"><div class="ar">${ar}</div>${uz?`<div class="uz">${uz}</div>`:""}<audio controls preload="none" referrerpolicy="no-referrer" src="${url(ar)}"></audio></div>`}
+function playAll(){stopAll();playing=true;let i=0;function n(){if(!playing||i>=T.length)return;cur=new Audio(url(T[i][0]));cur.referrerPolicy="no-referrer";cur.onended=()=>{i++;n()};cur.play()}n()}
+function stopAll(){playing=false;if(cur)cur.pause();document.querySelectorAll("audio").forEach(a=>a.pause())}
+function norm(s){return s.replace(/[\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").trim()}
+function tab(t){let h="";
+if(t=="matn")T.forEach(x=>h+=card(x[0],""));
+if(t=="tarjima")T.forEach(x=>h+=card(x[0],x[1]));
+if(t=="lugat")W.forEach(x=>h+=card(x[0],x[1]));
+if(t=="gram"){
+h=`<div class="card"><h3>غَيَّرَ — almashtirmoq</h3>
+<p class="ar">غَيَّرَ الْمُسَافِرُ الْمَالَ مِنَ الصِّرَافَةِ. غَيِّرْ لِي الْكِتَابَ مِنْ فَضْلِكَ. غَيَّرْتُ مَلَابِسِي.</p>
+<h3>تَرَكَ — tashlamoq</h3>
+<p class="ar">تَرَكْتُ أُسْرَتِي فِي بَلَدِي. تَرَكْتُ الدِّرَاسَةَ لِأَنِّي سَأُسَافِرُ.</p>
+<h3>خَالٍ مِنْ — ...dan bo'sh</h3>
+<p class="ar">الْفَصْلُ خَالٍ مِنَ الطُّلَّابِ. الْبَيْتُ خَالٍ مِنَ النَّاسِ.</p>
+<h3>أَكْثَرُ مِنْ — ...dan ko'p</h3>
+<p class="ar">مَالُ أَخِي أَكْثَرُ مِنْ مَالِي. الْعَشَرَةُ أَكْثَرُ مِنَ التِّسْعَةِ.</p></div>`;
+h+=`<div class="card"><table><tr><td><b>O'tgan</b></td><td><b>Hozirgi</b></td><td><b>Buyruq</b></td><td><b>Masdar</b></td><td><b>Ma'nosi</b></td></tr>`+
+V.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join("")+`</table></div>`;
+V.forEach(x=>h+=card(x[0]+" "+x[1]+" "+x[2]+" "+x[3],x[4]));}
+if(t=="savol"){let q=Q[qi];
+h=`<div class="card"><p>Savol ${qi+1} / ${Q.length} ⭐ Ball: ${score}</p>
+<div class="ar">${q[0]}</div>
+<audio controls preload="none" referrerpolicy="no-referrer" src="${url(q[0])}"></audio>
+<p>Javobingiz:</p><input id="ans" placeholder="Arabcha yozing yoki ayting..."><p id="res"></p>
+<button onclick="speak()">🎤 Gapirib javob berish</button>
+<button onclick="check()">Javobni tekshirish</button><br>
+<button class="gray" onclick="res.innerHTML='To\\'g\\'ri javob: <span class=ar>${q[1]}</span>'">To'g'ri javobni ko'rish</button>
+<button class="white" onclick="qi=(qi+1)%Q.length;tab('savol')">Keyingi savol ▶</button></div>`;}
+if(t=="bilet"){let b=[...Q].sort(()=>.5-Math.random()).slice(0,3);
+h=`<div class="card"><h3>🎫 Bilet</h3>`+b.map((q,i)=>`<p>${i+1}. <span class="ar">${q[0]}</span></p>`).join("")+
+`<button onclick="tab('bilet')">Yangi bilet</button> <button onclick="qi=0;score=0;tab('savol')">Savol-javobga o'tish</button></div>`;}
+content.innerHTML=h;scrollTo(0,0)}
+function check(){if(norm(ans.value).includes(norm(Q[qi][2]))){score++;res.innerHTML="✅ To'g'ri! Barakalla";setTimeout(()=>{qi=(qi+1)%Q.length;tab('savol')},1200)}else res.innerHTML="❌ Yana urinib ko'ring"}
+function speak(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Bu telefonda gapirib javob ishlamaydi, yozib javob bering");return}let r=new R();r.lang="ar-EG";r.onresult=e=>ans.value=e.results[0][0].transcript;r.start()}
+tab("matn");
+</script></body></html>
