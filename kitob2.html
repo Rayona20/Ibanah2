@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ibanah 2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+body{margin:0;font-family:sans-serif;background:#f3f6f5}
+h1{text-align:center;color:#0b6b4f}
+.lesson{display:block;width:92%;margin:10px auto;padding:18px;border:0;border-radius:14px;background:#fff;font-size:18px;text-align:left}
+#view{display:none;text-align:center}
+canvas{width:100%}
+button{padding:14px 20px;margin:8px;font-size:18px}
+</style></head><body>
+<div id="home"><h1>📚 الإبانة ٢</h1></div>
+<div id="view">
+<button onclick="back()">⬅ Дарслар</button>
+<button onclick="go(-1)">◀</button><span id="num"></span>
+<button onclick="go(1)">▶</button><canvas id="c"></canvas>
+<button onclick="go(-1)">◀ Олдинги</button>
+<button onclick="go(1)">Кейинги ▶</button></div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const L=[["1-дарс · Махмуд аэропортда",4,18],["2-дарс · Фойдали гап",19,31],["3-дарс · Шахарга йўл",32,45],["4-дарс · Феъл турлари",46,56],["5-дарс · Махмуд квартирада",57,67],["6-дарс · Музаккар ва муаннас",68,75],["7-дарс · Махмуд марказда",76,85],["8-дарс · Ишора исмлари",86,102],["9-дарс · Толиб ва устоз учрашуви",103,112],["10-дарс · Алохида замирлар",113,123],["11-дарс · Паспорт бўлимида",124,135],["12-дарс · Бириккан замирлар",136,146],["13-дарс · Махмуд ресторанда",147,158],["14-дарс · Накира ва маърифа",159,165],["15-дарс · Махмуд касалхонада",166,179],["16-дарс · Жар харфлари",180,185],["17-дарс · Китоб кўргазмасига зиёрат",186,197],["18-дарс · Мавсул исмлар",198,206],["19-дарс · Иброхимнинг туши",207,224],["📖 Хамма китоб · 1-224",1,224]];
+let pdf,page=1,start=1,end=224;
+L.forEach(x=>{let b=document.createElement("button");b.className="lesson";b.textContent=x[0]+" ("+x[1]+"-"+x[2]+" сахифа)";b.onclick=()=>openLesson(x[1],x[2]);home.appendChild(b);});
+async function load(){if(!pdf)pdf=await pdfjsLib.getDocument(encodeURI("İbanah 2- kitob.pdf")).promise;}
+async function openLesson(s,e){start=page=s;end=e;home.style.display="none";view.style.display="block";num.textContent="Юкланяпти...";await load();draw();}
+async function draw(){num.textContent=page+" / "+end;let p=await pdf.getPage(page);let v=p.getViewport({scale:2});c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext("2d"),viewport:v}).promise;scrollTo(0,0);}
+function go(d){let n=page+d;if(n>=start&&n<=end){page=n;draw();}}
+function back(){view.style.display="none";home.style.display="block";}
+</script></body></html>
