@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>14-dars</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#eef3f1}
+header{background:#0b6b4f;color:#fff;padding:18px;text-align:center}
+header h2{margin:0}header p{margin:4px}
+button{padding:11px 14px;margin:4px;border:0;border-radius:10px;background:#0b6b4f;color:#fff;font-size:15px}
+.white{background:#fff;color:#111;box-shadow:0 1px 4px #bbb}.red{background:#c0392b}.gray{background:#666}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.ar{font-size:25px;direction:rtl;text-align:right;line-height:1.9}
+.uz{color:#444;margin:6px 0}audio{width:100%;margin-top:6px}
+#tabs{text-align:center;background:#fff;padding:6px;position:sticky;top:0}
+#top{text-align:center;padding:8px}
+input{width:92%;padding:13px;font-size:20px;border:1px solid #aaa;border-radius:10px;direction:rtl;text-align:right}
+</style></head><body>
+<header><h2>📚 14-dars · النَّكِرَةُ وَالْمَعْرِفَةُ</h2><p>Nakira va ma'rifa · Arab tili darsligi</p></header>
+<div id="top"><button onclick="playAll()">🔊 Barcha matnni tinglash</button>
+<button class="red" onclick="stopAll()">⏹ To'xtatish</button></div>
+<div id="tabs">
+<button onclick="tab('matn')">Dars matni</button><button onclick="tab('tarjima')">Tarjima</button>
+<button onclick="tab('lugat')">Lug'at</button><button onclick="tab('gram')">Grammatika</button>
+<button onclick="tab('savol')">Savol-javob</button><button onclick="tab('bilet')">Bilet</button>
+</div><div id="content"></div>
+<script>
+let T=[
+["أَكَلَ مَحْمُودٌ طَعَامًا.","Mahmud (biror) ovqat yedi. طَعَامًا nakira"],
+["أَكَلَ مَحْمُودٌ الطَّعَامَ.","Mahmud ovqatni yedi. الطَّعَامَ ma'rifa"],
+["حَضَرَ رَجُلٌ.","Bir erkak keldi. رَجُلٌ nakira"],
+["حَضَرَ زَيْدٌ.","Zayd keldi. زَيْدٌ ma'rifa"],
+["أَخَذْتُ كِتَابًا.","Bir kitob oldim."],
+["أَخَذْتُ كِتَابَ الْقِرَاءَةِ.","O'qish kitobini oldim."],
+["ذَهَبْتُ إِلَى بَيْتٍ.","Bir uyga bordim."],
+["ذَهَبْتُ إِلَى بَيْتِكَ.","Uyingga bordim."],
+["بَابٌ، الْبَابُ، بَابُ الْفَصْلِ.","Eshik, eshik (aniq), sinf eshigi."],
+["كِتَابٌ، الْكِتَابُ، كِتَابُ النَّحْوِ.","Kitob, kitob (aniq), nahv kitobi."],
+["مِفْتَاحٌ، الْمِفْتَاحُ، مِفْتَاحُ الْبَابِ.","Kalit, kalit (aniq), eshik kaliti."],
+["بِطَاقَةٌ، الْبِطَاقَةُ، بِطَاقَتِي.","Karta, karta (aniq), kartam."],
+["قَلَمٌ، الْقَلَمُ.","Qalam, qalam (aniq)."],
+["وَلَدٌ، الْوَلَدُ.","Bola, bola (aniq)."],
+["سَرِيرٌ، سَرِيرُكَ.","Krovat, krovating."],
+["كِتَابٌ، كِتَابُ الطَّالِبِ.","Kitob, talabaning kitobi."],
+["نَافِذَةٌ، نَافِذَةُ الْبَيْتِ.","Deraza, uyning derazasi."],
+["رَجُلٌ، مُحَمَّدٌ.","Erkak, Muhammad."]];
+let W=[["نَكِرَةٌ","aniq bo'lmagan ism"],["مَعْرِفَةٌ","aniq ism"],["اِسْمٌ","ism"],["مُعَيَّنٌ","belgilangan"],["شَخْصٌ","shaxs"],["مُحَدَّدٌ","aniqlangan"],["بَابٌ","eshik"],["مِفْتَاحٌ","kalit"],["بِطَاقَةٌ","karta"],["سَرِيرٌ","krovat"],["نَافِذَةٌ","deraza"],["حِصَانٌ","ot"],["حَدِيقَةٌ","bog'"],["طَائِرَةٌ","samolyot"],["دَفْتَرٌ","daftar"],["شَجَرَةٌ","daraxt"],["حُجْرَةٌ","xona"],["هَاتِفٌ","telefon"],["وَجْبَةٌ","ovqat"],["مُغْلَقٌ","yopiq"],["قَدِيمٌ","eski"],["بَارِدٌ","sovuq"],["كَبِيرٌ","katta"],["ضَيِّقٌ","tor"],["نَظِيفٌ","toza"],["بَعِيدٌ","uzoq"],["طَوِيلٌ","uzun"],["جَمِيلٌ","chiroyli"],["وَاسِعٌ","keng"],["حَارٌّ","issiq"],["ثَقِيلٌ","og'ir"],["خَفِيفٌ","yengil"]];
+let Q=[
+["أَكْمِلْ: الشَّايُ ............ [جَمِيلٌ – وَاسِعٌ – حَارٌّ]","الشَّايُ حَارٌّ","حار"],
+["أَكْمِلْ: مَسْجِدُ الْمَدِينَةِ ............","مَسْجِدُ الْمَدِينَةِ وَاسِعٌ","واسع"],
+["أَكْمِلْ: الرَّجُلُ ............ وَالْوَلَدُ ............","الرَّجُلُ ثَقِيلٌ وَالْوَلَدُ خَفِيفٌ","ثقيل"],
+["أَكْمِلْ: ثَوْبُكَ ............","ثَوْبُكَ جَمِيلٌ","جميل"],
+["أَكْمِلْ: الْقَمَرُ ............","الْقَمَرُ جَمِيلٌ","جميل"],
+["اِبْدَأْ بِمُبْتَدَأٍ: ............ مُغْلَقٌ","الْبَابُ مُغْلَقٌ","باب"],
+["اِبْدَأْ بِمُبْتَدَأٍ: ............ قَدِيمٌ","الْبَيْتُ قَدِيمٌ","بيت"],
+["اِبْدَأْ بِمُبْتَدَأٍ: ............ بَارِدٌ","الْمَاءُ بَارِدٌ","ماء"],
+["اِبْدَأْ بِمُبْتَدَأٍ: ............ كَبِيرٌ","الْبَيْتُ كَبِيرٌ","بيت"],
+["اِبْدَأْ بِمُبْتَدَأٍ: ............ ضَيِّقٌ","الطَّرِيقُ ضَيِّقٌ","طريق"],
+["اِبْدَأْ بِمُبْتَدَأٍ: ............ نَظِيفٌ","الْفَصْلُ نَظِيفٌ","فصل"],
+["اِبْدَأْ بِمُبْتَدَأٍ: ............ بَعِيدٌ","الْمَرْكَزُ بَعِيدٌ","مركز"],
+["اُكْتُبْ كَمَا فِي الْمِثَالِ: نَافِذَةٌ، ............","النَّافِذَةُ","نافذة"],
+["اُكْتُبْ: طَبِيبٌ، ............","الطَّبِيبُ","طبيب"],
+["اُكْتُبْ: هَاتِفٌ، ............","الْهَاتِفُ","هاتف"],
+["اُكْتُبْ: مَطَارٌ، ............","الْمَطَارُ","مطار"],
+["اُكْتُبْ: بِطَاقَةٌ، ............","الْبِطَاقَةُ","بطاقة"],
+["اُكْتُبْ: مُوَظَّفٌ، ............","الْمُوَظَّفُ","موظف"],
+["هَلْ قَلَمٌ نَكِرَةٌ أَمْ مَعْرِفَةٌ؟","قَلَمٌ نَكِرَةٌ","نكرة"],
+["هَلِ الْقَلَمُ نَكِرَةٌ أَمْ مَعْرِفَةٌ؟","الْقَلَمُ مَعْرِفَةٌ","معرفة"],
+["هَلْ مُحَمَّدٌ نَكِرَةٌ أَمْ مَعْرِفَةٌ؟","مُحَمَّدٌ مَعْرِفَةٌ","معرفة"]];
+let qi=0,score=0,cur=null,playing=false;
+function url(t){t=t.replace(/[·.،,:;!?؟«»()]/g," ");return "https://translate.google.com/translate_tts?ie=UTF-8&total=1&idx=0&client=tw-ob&tl=ar&q="+encodeURIComponent(t)+"&textlen="+t.length}
+function card(ar,uz){return `<div class="card"><div class="ar">${ar}</div>${uz?`<div class="uz">${uz}</div>`:""}<audio controls preload="none" referrerpolicy="no-referrer" src="${url(ar)}"></audio></div>`}
+function playAll(){stopAll();playing=true;let i=0;function n(){if(!playing||i>=T.length)return;cur=new Audio(url(T[i][0]));cur.referrerPolicy="no-referrer";cur.onended=()=>{i++;n()};cur.play()}n()}
+function stopAll(){playing=false;if(cur)cur.pause();document.querySelectorAll("audio").forEach(a=>a.pause())}
+function norm(s){return s.replace(/[\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").trim()}
+function tab(t){let h="";
+if(t=="matn")T.forEach(x=>h+=card(x[0],""));
+if(t=="tarjima")T.forEach(x=>h+=card(x[0],x[1]));
+if(t=="lugat")W.forEach(x=>h+=card(x[0],x[1]));
+if(t=="gram"){
+h=`<div class="card"><h3>النَّكِرَةُ</h3><p>Aniq bo'lmagan narsaga dalolat qiladigan ism: قَلَمٌ، وَلَدٌ، كِتَابٌ، رَجُلٌ</p>
+<h3>الْمَعْرِفَةُ</h3><p>Aniq narsaga dalolat qiladigan ism: الْقَلَمُ، الْوَلَدُ، كِتَابُ الطَّالِبِ، مُحَمَّدٌ، سَرِيرُكَ</p>
+<p>Ma'rifa bo'ladi: ال bilan, izofa bilan, ism (atoqli) bilan, olmosh bilan.</p></div>`;
+T.forEach(x=>h+=card(x[0],x[1]));}
+if(t=="savol"){let q=Q[qi];
+h=`<div class="card"><p>Savol ${qi+1} / ${Q.length} ⭐ Ball: ${score}</p>
+<div class="ar">${q[0]}</div>
+<audio controls preload="none" referrerpolicy="no-referrer" src="${url(q[0])}"></audio>
+<p>Javobingiz:</p><input id="ans" placeholder="Arabcha yozing yoki ayting..."><p id="res"></p>
+<button onclick="speak()">🎤 Gapirib javob berish</button>
+<button onclick="check()">Javobni tekshirish</button><br>
+<button class="gray" onclick="res.innerHTML='To\\'g\\'ri javob: <span class=ar>${q[1]}</span>'">To'g'ri javobni ko'rish</button>
+<button class="white" onclick="qi=(qi+1)%Q.length;tab('savol')">Keyingi savol ▶</button></div>`;}
+if(t=="bilet"){let b=[...Q].sort(()=>.5-Math.random()).slice(0,3);
+h=`<div class="card"><h3>🎫 Bilet</h3>`+b.map((q,i)=>`<p>${i+1}. <span class="ar">${q[0]}</span></p>`).join("")+
+`<button onclick="tab('bilet')">Yangi bilet</button> <button onclick="qi=0;score=0;tab('savol')">Savol-javobga o'tish</button></div>`;}
+content.innerHTML=h;scrollTo(0,0)}
+function check(){if(norm(ans.value).includes(norm(Q[qi][2]))){score++;res.innerHTML="✅ To'g'ri! Barakalla";setTimeout(()=>{qi=(qi+1)%Q.length;tab('savol')},1200)}else res.innerHTML="❌ Yana urinib ko'ring"}
+function speak(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Bu telefonda gapirib javob ishlamaydi, yozib javob bering");return}let r=new R();r.lang="ar-EG";r.onresult=e=>ans.value=e.results[0][0].transcript;r.start()}
+tab("matn");
+</script></body></html>
