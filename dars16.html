@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>16-dars</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#eef3f1}
+header{background:#0b6b4f;color:#fff;padding:18px;text-align:center}
+header h2{margin:0}header p{margin:4px}
+button{padding:11px 14px;margin:4px;border:0;border-radius:10px;background:#0b6b4f;color:#fff;font-size:15px}
+.white{background:#fff;color:#111;box-shadow:0 1px 4px #bbb}.red{background:#c0392b}.gray{background:#666}
+.card{background:#fff;margin:10px;padding:14px;border-radius:12px;box-shadow:0 1px 4px #ccc}
+.ar{font-size:25px;direction:rtl;text-align:right;line-height:1.9}
+.uz{color:#444;margin:6px 0}audio{width:100%;margin-top:6px}
+#tabs{text-align:center;background:#fff;padding:6px;position:sticky;top:0}
+#top{text-align:center;padding:8px}
+input{width:92%;padding:13px;font-size:20px;border:1px solid #aaa;border-radius:10px;direction:rtl;text-align:right}
+</style></head><body>
+<header><h2>📚 16-dars · حُرُوفُ الْجَرِّ</h2><p>Jar harflari · Arab tili darsligi</p></header>
+<div id="top"><button onclick="playAll()">🔊 Barcha matnni tinglash</button>
+<button class="red" onclick="stopAll()">⏹ To'xtatish</button></div>
+<div id="tabs">
+<button onclick="tab('matn')">Dars matni</button><button onclick="tab('tarjima')">Tarjima</button>
+<button onclick="tab('lugat')">Lug'at</button><button onclick="tab('gram')">Grammatika</button>
+<button onclick="tab('savol')">Savol-javob</button><button onclick="tab('bilet')">Bilet</button>
+</div><div id="content"></div>
+<script>
+let T=[
+["وَصَلَ مَحْمُودٌ بِالطَّائِرَةِ.","Mahmud samolyot bilan yetdi."],
+["ذَهَبَ الصَّدِيقَانِ إِلَى الْمَطْعَمِ.","Ikki do'st restoranga bordi."],
+["ذَهَبْتُ إِلَى الْحَدِيقَةِ صَبَاحًا.","Ertalab bog'ga bordim."],
+["نَزَلَ الْقُرْآنُ بِلِسَانٍ عَرَبِيٍّ.","Qur'on arab tilida nozil bo'ldi."],
+["وَقَفَ الْعُصْفُورُ عَلَى الْغُصْنِ.","Qush shoxda turdi."],
+["اِبْتَعِدْ عَنِ الشَّرِّ.","Yomonlikdan uzoqlash."],
+["نَشْتَرِي الْفَاكِهَةَ مِنَ الْبَائِعِ.","Mevani sotuvchidan sotib olamiz."],
+["يَتَحَدَّثُ مُحَمَّدٌ فِي الْهَاتِفِ.","Muhammad telefonda gaplashadi."],
+["الْقَلَمُ لِلطَّالِبِ.","Qalam talabaniki."],
+["مُحَمَّدٌ كَالْأَسَدِ.","Muhammad sherdek."],
+["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ.","Hamd olamlar Robbi Allohga."],
+["وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا.","Odamlar Alloh diniga to'da-to'da kirayotganini ko'rding."],
+["أُولَئِكَ عَلَى هُدًى مِنْ رَبِّهِمْ.","Ular Robbilaridan hidoyatdadirlar."],
+["لَيْسَ كَمِثْلِهِ شَيْءٌ.","Uning o'xshashi yo'q."],
+["يَقْطَعُ النَّجَّارُ الْخَشَبَ بِالْمِنْشَارِ.","Duradgor yog'ochni arra bilan kesadi."],
+["رَأَيْتُ الْأَسَدَ فِي الْقَفَصِ.","Sherni qafasda ko'rdim."],
+["يَنْزِلُ الْمَطَرُ مِنَ السَّمَاءِ.","Yomg'ir osmondan tushadi."],
+["الْكِتَابُ عَلَى الْمَكْتَبِ.","Kitob stol ustida."],
+["لَا تَلْعَبْ بِالنَّارِ.","Olov bilan o'ynama."],
+["يَأْكُلُ مُحَمَّدٌ فِي الْمَطْعَمِ.","Muhammad restoranda yeydi."],
+["الْبَيْتُ كَالْحَدِيقَةِ.","Uy bog'dek."],
+["أَنَا أَعْمَلُ فِي الْجَامِعَةِ.","Men universitetda ishlayman."],
+["يَذْهَبُ مَحْمُودٌ إِلَى الْعُمْرَةِ بِالطَّائِرَةِ.","Mahmud umraga samolyot bilan boradi."]];
+let W=[["حَرْفُ جَرٍّ","jar harfi"],["اِسْمٌ مَجْرُورٌ","majrur ism"],["إِلَى","ga"],["بِـ","bilan"],["عَلَى","ustida"],["عَنْ","dan, haqida"],["مِنْ","dan"],["فِي","da, ichida"],["لِـ","uchun, niki"],["كَـ","dek, kabi"],["حَدِيقَةٌ","bog'"],["غُصْنٌ","shox"],["عُصْفُورٌ","qush"],["شَرٌّ","yomonlik"],["بَائِعٌ","sotuvchi"],["فَاكِهَةٌ","meva"],["هَاتِفٌ","telefon"],["أَسَدٌ","sher"],["نَجَّارٌ","duradgor"],["خَشَبٌ","yog'och"],["مِنْشَارٌ","arra"],["قَفَصٌ","qafas"],["سَمَاءٌ","osmon"],["مَكْتَبٌ","stol"],["نَارٌ","olov"],["جَامِعَةٌ","universitet"],["عُمْرَةٌ","umra"],["طَائِرَةٌ","samolyot"]];
+let Q=[
+["عَيِّنْ حَرْفَ الْجَرِّ: يَقْطَعُ النَّجَّارُ الْخَشَبَ بِالْمِنْشَارِ","الْبَاءُ، الْمِنْشَارِ","باء"],
+["عَيِّنْ حَرْفَ الْجَرِّ: رَأَيْتُ الْأَسَدَ فِي الْقَفَصِ","فِي، الْقَفَصِ","في"],
+["عَيِّنْ حَرْفَ الْجَرِّ: يَنْزِلُ الْمَطَرُ مِنَ السَّمَاءِ","مِنْ، السَّمَاءِ","من"],
+["عَيِّنْ حَرْفَ الْجَرِّ: الْكِتَابُ عَلَى الْمَكْتَبِ","عَلَى، الْمَكْتَبِ","على"],
+["عَيِّنْ حَرْفَ الْجَرِّ: لَا تَلْعَبْ بِالنَّارِ","الْبَاءُ، النَّارِ","باء"],
+["عَيِّنْ حَرْفَ الْجَرِّ: يَأْكُلُ مُحَمَّدٌ فِي الْمَطْعَمِ","فِي، الْمَطْعَمِ","في"],
+["عَيِّنْ حَرْفَ الْجَرِّ: الْبَيْتُ كَالْحَدِيقَةِ","الْكَافُ، الْحَدِيقَةِ","كاف"],
+["رَتِّبْ: فِي – أَنَا – الْجَامِعَةِ – أَعْمَلُ","أَنَا أَعْمَلُ فِي الْجَامِعَةِ","جامعة"],
+["رَتِّبْ: يَذْهَبُ – الْعُمْرَةِ – إِلَى – بِـ – مَحْمُودٌ – الطَّائِرَةِ","يَذْهَبُ مَحْمُودٌ إِلَى الْعُمْرَةِ بِالطَّائِرَةِ","طائرة"],
+["أَكْمِلْ بِحَرْفِ جَرٍّ: ذَهَبْتُ ............ الْحَدِيقَةِ","ذَهَبْتُ إِلَى الْحَدِيقَةِ","إلى"],
+["أَكْمِلْ: وَقَفَ الْعُصْفُورُ ............ الْغُصْنِ","وَقَفَ الْعُصْفُورُ عَلَى الْغُصْنِ","على"],
+["أَكْمِلْ: اِبْتَعِدْ ............ الشَّرِّ","اِبْتَعِدْ عَنِ الشَّرِّ","عن"],
+["أَكْمِلْ: الْقَلَمُ ............ لِلطَّالِبِ؟ اِسْمُ الْحَرْفِ؟","اللَّامُ","لام"],
+["أَكْمِلْ: مُحَمَّدٌ ............ الْأَسَدِ","مُحَمَّدٌ كَالْأَسَدِ","كالأسد"],
+["صَحِّحْ: ذَهَبَ مَحْمُودٌ عَلَى الْمَطْعَمِ","ذَهَبَ مَحْمُودٌ إِلَى الْمَطْعَمِ","إلى"],
+["صَحِّحْ: أَكَلَ عَبْدُ الرَّحْمَنِ فِي الْمِلْعَقَةِ","أَكَلَ عَبْدُ الرَّحْمَنِ بِالْمِلْعَقَةِ","بملعقة"]];
+let qi=0,score=0,cur=null,playing=false;
+function url(t){t=t.replace(/[·.،,:;!?؟«»()]/g," ");return "https://translate.google.com/translate_tts?ie=UTF-8&total=1&idx=0&client=tw-ob&tl=ar&q="+encodeURIComponent(t)+"&textlen="+t.length}
+function card(ar,uz){return `<div class="card"><div class="ar">${ar}</div>${uz?`<div class="uz">${uz}</div>`:""}<audio controls preload="none" referrerpolicy="no-referrer" src="${url(ar)}"></audio></div>`}
+function playAll(){stopAll();playing=true;let i=0;function n(){if(!playing||i>=T.length)return;cur=new Audio(url(T[i][0]));cur.referrerPolicy="no-referrer";cur.onended=()=>{i++;n()};cur.play()}n()}
+function stopAll(){playing=false;if(cur)cur.pause();document.querySelectorAll("audio").forEach(a=>a.pause())}
+function norm(s){return s.replace(/[\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").trim()}
+function tab(t){let h="";
+if(t=="matn")T.forEach(x=>h+=card(x[0],""));
+if(t=="tarjima")T.forEach(x=>h+=card(x[0],x[1]));
+if(t=="lugat")W.forEach(x=>h+=card(x[0],x[1]));
+if(t=="gram"){
+h=`<div class="card"><h3>مِنْ حُرُوفِ الْجَرِّ</h3>
+<p class="ar">إِلَى – الْبَاءُ – عَلَى – عَنْ – مِنْ – فِي – اللَّامُ – الْكَافُ</p>
+<p>Jar harfidan keyin kelgan ism <b>الِاسْمُ الْمَجْرُورُ</b> deyiladi, oxiri kasra bo'ladi.</p></div>`;
+T.forEach(x=>h+=card(x[0],x[1]));}
+if(t=="savol"){let q=Q[qi];
+h=`<div class="card"><p>Savol ${qi+1} / ${Q.length} ⭐ Ball: ${score}</p>
+<div class="ar">${q[0]}</div>
+<audio controls preload="none" referrerpolicy="no-referrer" src="${url(q[0])}"></audio>
+<p>Javobingiz:</p><input id="ans" placeholder="Arabcha yozing yoki ayting..."><p id="res"></p>
+<button onclick="speak()">🎤 Gapirib javob berish</button>
+<button onclick="check()">Javobni tekshirish</button><br>
+<button class="gray" onclick="res.innerHTML='To\\'g\\'ri javob: <span class=ar>${q[1]}</span>'">To'g'ri javobni ko'rish</button>
+<button class="white" onclick="qi=(qi+1)%Q.length;tab('savol')">Keyingi savol ▶</button></div>`;}
+if(t=="bilet"){let b=[...Q].sort(()=>.5-Math.random()).slice(0,3);
+h=`<div class="card"><h3>🎫 Bilet</h3>`+b.map((q,i)=>`<p>${i+1}. <span class="ar">${q[0]}</span></p>`).join("")+
+`<button onclick="tab('bilet')">Yangi bilet</button> <button onclick="qi=0;score=0;tab('savol')">Savol-javobga o'tish</button></div>`;}
+content.innerHTML=h;scrollTo(0,0)}
+function check(){if(norm(ans.value).includes(norm(Q[qi][2]))){score++;res.innerHTML="✅ To'g'ri! Barakalla";setTimeout(()=>{qi=(qi+1)%Q.length;tab('savol')},1200)}else res.innerHTML="❌ Yana urinib ko'ring"}
+function speak(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("Bu telefonda gapirib javob ishlamaydi, yozib javob bering");return}let r=new R();r.lang="ar-EG";r.onresult=e=>ans.value=e.results[0][0].transcript;r.start()}
+tab("matn");
+</script></body></html>
